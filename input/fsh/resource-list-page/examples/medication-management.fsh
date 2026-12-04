@@ -22,39 +22,6 @@ Usage: #example
 * insert Tag(filter, code)
 * insert Column(cost, Cost, [[cost.first().cost]])
 
-Instance: medication-management
-InstanceOf: ResourceListPage
-Title: "Medication list"
-Description: "MedicationManagement (src/containers/MedicationManagement). The MedicationKnowledge row is the launch context of the Batch questionnaire."
-Usage: #example
-* insert PageMeta(medication-management, MedicationManagement, Medications)
-* type = ResourceListPageTypeCS#page
-* insert FiltersArtifact(medication-management-filters)
-* insert ViewArtifact(medication-management)
-* action[0]
-  * title = "Medications"
-  * input[0]
-    * type = #MedicationKnowledge
-    * extension[query].valueExpression
-      * language = #application/x-fhir-query
-      * expression = "MedicationKnowledge?code={{%filters.parameter.where(name='code').value}}"
-    * limit = 10
-* insert SortByLastUpdated
-* action[0].action[0]
-  * title = "Add Medication"
-  * extension[icon].valueCode = #plus
-  * definitionCanonical = "https://aidbox.emr.beda.software/fhir/Questionnaire/medication-knowledge-create"
-* action[0].action[+]
-  * title = "Open"
-  * input[0].type = #MedicationKnowledge
-  * definitionUri.extension[route].valueExpression
-    * language = #text/fhirpath
-    * expression = "'/medications/' + %resource.id"
-* action[0].action[+]
-  * title = "Batch"
-  * input[0].type = #MedicationKnowledge
-  * definitionCanonical = "https://aidbox.emr.beda.software/fhir/Questionnaire/medication-batch-create"
-
 Instance: medication-batches-context
 InstanceOf: ResourceListFilters
 Title: "Medication batches context"

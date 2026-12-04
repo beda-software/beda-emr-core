@@ -41,21 +41,3 @@ Usage: #example
 * insert Tag(itemControl, invoice-status)
 * insert Column(total, Total, [[entry.resource.ofType(Invoice).first().lineItem.priceComponent.amount.value.sum()]])
 * insert Tag(itemControl, money)
-
-Instance: invoice-details
-InstanceOf: ResourceListPage
-Title: "Invoice details"
-Description: "InvoiceDetails (src/containers/InvoiceDetails): line items of an invoice with a summary report."
-Usage: #example
-* insert PageMeta(invoice-details, InvoiceDetails, Medical Services Invoice)
-* type = ResourceListPageTypeCS#page
-* insert FiltersArtifact(invoice-details-context)
-* insert ViewArtifact(invoice-details)
-* insert ReportArtifact(invoice-details-report)
-* action[0]
-  * title = "Line items"
-  * input[0]
-    * type = #Invoice
-    * extension[query].valueExpression
-      * language = #application/x-fhir-query
-      * expression = "Invoice?_id={{%invoice.id}}&_include:iterate=Invoice:subject:Patient&_include:iterate=Invoice:participant:PractitionerRole&_include:iterate=PractitionerRole:practitioner:Practitioner"
