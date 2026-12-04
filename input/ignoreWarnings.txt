@@ -3,3 +3,18 @@
 # Add warning and/or information messages here after you've confirmed that they aren't really a problem
 # (And include comments like this justifying why)
 # See https://github.com/FHIR/sample-ig/blob/master/input/ignoreWarnings.txt for examples
+
+# SDC 4.0.0 depends on hl7.fhir.uv.extensions.r4 5.3.0-ballot-tc1, whose core extension definitions
+# link to the SDC 2025Jan ballot. Those pages exist (HTTP 200); the publisher just does not know that version.
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#constraint' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#maxOccurs' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#mimeType' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#minOccurs' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#referenceResource' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#unitOption' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#variable' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#choiceOrientation' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#entryFormat' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#hidden' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#itemControl' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#sliderStepValue' for "SDC implementation guide" cannot be resolved

@@ -21,3 +21,5 @@ Description: "Language translation from base language of resource to another lan
 * extension[content].value[x] 1..
 * extension[content].value[x] only string or markdown
 * url = "http://hl7.org/fhir/StructureDefinition/translation" (exactly)
+* ^extension[0].url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+* ^extension[=].valueCode = #fhir
