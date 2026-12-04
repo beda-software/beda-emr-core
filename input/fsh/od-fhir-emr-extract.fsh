@@ -11,8 +11,10 @@ Usage: #definition
 * extension[=].valueCode = #trial-use
 * extension[=].valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * extension[=].valueCode.extension.valueCanonical = "http://hl7.org/fhir/uv/sdc/ImplementationGuide/hl7.fhir.uv.sdc"
+* extension[+].url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+* extension[=].valueCode = #fhir
 * url = "http://hl7.org/fhir/uv/sdc/OperationDefinition/QuestionnaireResponse-extract"
-* version = "3.0.0"
+* version = "4.0.0"
 * name = "SDCQuestionnaireResponseExtract"
 * title = "Questionnaire response extract to resource(s)"
 * status = #draft
@@ -24,7 +26,7 @@ Usage: #definition
 * description = "The Extract operation takes a completed QuestionnaireResponse and converts it to a FHIR resource or Bundle of resources by using metadata embedded in the Questionnaire the QuestionnaireResponse is based on.     The extracted resources might include Observations, MedicationStatements and other standard FHIR resources which can then be shared and manipulated.   When invoking the $extract operation, care should be taken that the submitted QuestionnaireResponse is itself valid.  If not, the extract operation could fail (with appropriate OperationOutcomes)   or, more problematic, might succeed but provide incorrect output."
 * jurisdiction = $m49.htm#001
 * code = #extract
-* comment = "The QuestionnaireResponse must identify a Questionnaire instance containing appropriate metadata to allow extraction.  (Refer to the [Data Extraction](extraction.html) page for more details.)"
+* comment = "The QuestionnaireResponse must identify a Questionnaire instance containing appropriate metadata to allow extraction.  (Refer to the [Data Extraction](http://hl7.org/fhir/uv/sdc/STU4/extraction.html) page for more details.)"
 * resource = #QuestionnaireResponse
 * system = false
 * type = true
@@ -35,7 +37,7 @@ Usage: #definition
 * parameter[=].min = 0
 * parameter[=].max = "1"
 * parameter[=].documentation = "The QuestionnaireResponse to extract data from.  Used when the operation is invoked at the 'type' level."
-* parameter[=].type = #Resource
+* parameter[=].type = #QuestionnaireResponse
 * parameter[+].name = #return
 * parameter[=].use = #out
 * parameter[=].min = 0

@@ -25,7 +25,7 @@ publisher:
 # use cases, the value can be an object with keys for id, uri, and version.
 #
 dependencies:
-  hl7.fhir.uv.sdc: 3.0.0
+  hl7.fhir.uv.sdc: 4.0.0
 #   hl7.fhir.us.core: 3.1.0
 #   hl7.fhir.us.mcode:
 #     id: mcode
@@ -63,7 +63,16 @@ dependencies:
 # For parameters defined by the FHIR Tools IG see:
 # http://build.fhir.org/ig/FHIR/fhir-tools-ig/branches/master/CodeSystem-ig-parameters.html
 #
-# parameters:
+# The resources below intentionally keep foreign canonical URLs (SDC, core
+# extensions, Aidbox) because production Questionnaires reference them.
+parameters:
+  special-url:
+    - http://hl7.org/fhir/uv/sdc/OperationDefinition/Questionnaire-assemble
+    - http://hl7.org/fhir/uv/sdc/OperationDefinition/Questionnaire-populate
+    - http://hl7.org/fhir/uv/sdc/OperationDefinition/QuestionnaireResponse-extract
+    - http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-width
+    - http://hl7.org/fhir/StructureDefinition/translation
+    - http://aidbox.io/questionnaire-backgroundImage
 #   excludettl: true
 #   validation: [allow-any-extensions, no-broken-links]
 #

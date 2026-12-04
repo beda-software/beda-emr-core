@@ -11,8 +11,10 @@ Usage: #definition
 * extension[=].valueCode = #trial-use
 * extension[=].valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * extension[=].valueCode.extension.valueCanonical = "http://hl7.org/fhir/uv/sdc/ImplementationGuide/hl7.fhir.uv.sdc"
+* extension[+].url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg"
+* extension[=].valueCode = #fhir
 * url = "http://hl7.org/fhir/uv/sdc/OperationDefinition/Questionnaire-assemble"
-* version = "3.0.0"
+* version = "4.0.0"
 * name = "SDCAssemble"
 * title = "Assemble Modular Questionnaire Operation"
 * status = #draft
@@ -21,25 +23,24 @@ Usage: #definition
 * publisher = "HL7 International - FHIR Infrastructure Work Group"
 * contact.telecom.system = #url
 * contact.telecom.value = "http://hl7.org/Special/committees/fiwg"
-* description = "The $assemble operation takes a modular questionnaire (one that references sub-questionnaires and/or relies on definition elements to contain the content for item definitions) and produces the equivalent fully-inline Questionnaire.  Full details on the process can be found [here](modular.html)."
+* description = "The $assemble operation takes a modular questionnaire (one that references sub-questionnaires and/or relies on definition elements to contain the content for item definitions) and produces the equivalent fully-inline Questionnaire.  Full details on the process can be found [here](http://hl7.org/fhir/uv/sdc/STU4/modular.html)."
 * jurisdiction = $m49.htm#001
 * code = #assemble
 * resource = #Questionnaire
 * system = false
 * type = true
 * instance = false
-* inputProfile = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-modular"
 * parameter[0].name = #questionnaire
 * parameter[=].use = #in
 * parameter[=].min = 1
 * parameter[=].max = "1"
-* parameter[=].documentation = "The [Modular Questionnaire](StructureDefinition-sdc-questionnaire-modular.html) to assemble the content of."
+* parameter[=].documentation = "The [Modular Questionnaire](http://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire-modular.html) to assemble the content of."
 * parameter[=].type = #Resource
 * parameter[+].name = #return
 * parameter[=].use = #out
 * parameter[=].min = 0
 * parameter[=].max = "1"
-* parameter[=].documentation = "The fully assembled [Questionnaire](StructureDefinition-sdc-questionnaire.html) with all subQuestionnaires inlined and all items with item.definitions have had relevant metadata propagated into the item."
+* parameter[=].documentation = "The fully assembled [Questionnaire](http://hl7.org/fhir/uv/sdc/STU4/StructureDefinition-sdc-questionnaire.html) with all subQuestionnaires inlined and all items with item.definitions have had relevant metadata propagated into the item."
 * parameter[=].type = #Resource
 * parameter[+].name = #outcome
 * parameter[=].use = #out
