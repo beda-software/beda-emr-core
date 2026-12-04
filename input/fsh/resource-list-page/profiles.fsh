@@ -76,14 +76,15 @@ Expression: "definition.exists()"
 Severity: #error
 
 Profile: ResourceListFilters
-Parent: BedaEMRQuestionnaire
+Parent: Questionnaire
 Id: resource-list-filters
 Title: "Resource List Filters"
 Description: """
-The filters of a resource list page and the context the page needs.
+The filters of a resource list page and the context the page needs. Only what filters use is allowed.
 
 * Items are the filters. Placeholders are `entryFormat`, defaults are `initial` or `initialExpression`,
-  role-specific filters use `enableWhenExpression`.
+  role-specific filters use `enableWhenExpression`. A reference filter names its resource type with
+  `referenceResource` and its displayed text with `choiceColumn`.
 * The answers become a Parameters resource, `%filters`, used by the page query: every answered item gives
   one `parameter` with `name` = linkId and `value[x]` = the answer (groups are flattened, repeated answers give repeated parameters).
 * `launchContext` declares the resources the host page passes in (for example the patient of a chart tab);
@@ -91,7 +92,42 @@ The filters of a resource list page and the context the page needs.
 """
 * url 1..1
 * name 1..1
+* modifierExtension 0..0
+* extension ^slicing.discriminator.type = #value
+* extension ^slicing.discriminator.path = "url"
+* extension ^slicing.rules = #closed
+* extension contains http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext named launchContext 0..*
+* derivedFrom 0..0
+* subjectType 0..0
+* approvalDate 0..0
+* lastReviewDate 0..0
+* effectivePeriod 0..0
+* code 0..0
+
 * item obeys rlf-1
+* item.modifierExtension 0..0
+* item.extension ^slicing.discriminator.type = #value
+* item.extension ^slicing.discriminator.path = "url"
+* item.extension ^slicing.rules = #closed
+* item.extension contains
+    http://hl7.org/fhir/StructureDefinition/entryFormat named entryFormat 0..1 and
+    http://hl7.org/fhir/StructureDefinition/questionnaire-referenceResource named referenceResource 0..* and
+    http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-choiceColumn named choiceColumn 0..* and
+    http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression named initialExpression 0..1 and
+    http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-enableWhenExpression named enableWhenExpression 0..1
+* item.extension[entryFormat] ^short = "Placeholder"
+* item.extension[referenceResource] ^short = "Resource type of a reference filter"
+* item.extension[choiceColumn] ^short = "Displayed text of a reference filter option"
+* item.extension[initialExpression] ^short = "Default value"
+* item.extension[enableWhenExpression] ^short = "Show the filter only when true, for example for some roles"
+* item.definition 0..0
+* item.code 0..0
+* item.prefix 0..0
+* item.enableWhen 0..0
+* item.enableBehavior 0..0
+* item.required 0..0
+* item.readOnly 0..0
+* item.maxLength 0..0
 
 Invariant: rlf-1
 Description: "A filter is a group, string, choice, open-choice, reference, date, dateTime, boolean, integer or decimal item"
