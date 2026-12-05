@@ -72,3 +72,13 @@ zen-package.edn should be updated with new url:
         hl7-terminology-r4 "git@github.com:zen-fhir/hl7-terminology-r4.git"}}
 ```
 
+
+---
+
+## License
+
+Copyright (c) 2025 Ilya Beda, [Beda Software](https://beda.software).
+
+This Implementation Guide, including its pages, profiles, extensions, terminology and examples, is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for the full text.
+
+You may share and adapt this work, also commercially, as long as you give appropriate credit to Ilya Beda and Beda Software, indicate if changes were made, and distribute your contributions under the same license.

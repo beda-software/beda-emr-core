@@ -1,0 +1,12 @@
+{% comment %}
+  Overrides the template's fragment-footer.html: the template's links,
+  then the license notice shown at the bottom of every page.
+{% endcomment %}
+          {{site.data.stringsBase[include.lang]['Links'] | escape_once}}: <a style="color: var(--footer-hyperlink-text-color)" href="{{site.data.info.assets | escape}}toc.html">{{site.data.stringsBase[include.lang]['TableOfContents'] | escape_once}}</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">{{site.data.stringsBase[include.lang]['QAReport'] | escape_once}}</a>
+                 {% for feedbacklink in site.data.features.feedback %}{% if feedbacklink.dashboard %}{% comment %}IG-supplied link: only http, https, mailto or relative{% endcomment %}{% assign dashUrl = feedbacklink.dashboard.url | strip %}{% assign linkScheme = dashUrl | split: ':' | first | downcase %}{% if dashUrl contains ':' and linkScheme != 'http' and linkScheme != 'https' and linkScheme != 'mailto' %}{% assign dashUrl = '' %}{% endif %}{% if dashUrl != '' %} | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{dashUrl | escape}}">{{feedbacklink.dashboard.label | escape}}</a>{% endif %}{% endif %}{% endfor %}
+                
+                <br/>
+                &#169; 2025 Ilya Beda, <a style="color: var(--footer-hyperlink-text-color)" href="https://beda.software">Beda Software</a>.
+                This Implementation Guide, including its profiles, extensions, terminology and examples, is licensed under
+                <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a>.

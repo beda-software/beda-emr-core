@@ -1,12 +1,18 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 CodeSystem: MapperLanguageCS
 Id: mapper-language-cs
 Title: "Mapper Language Code System"
+* insert BedaLicense
 * #fpml "FHIRPath Mapping Language"
 * #jute "JUTE"
 
 ValueSet: MapperLanguageVS
 Id: mapper-language-vs
 Title: "Mapper Language Value Set"
+* insert BedaLicense
 * codes from system MapperLanguageCS
 
 Profile: MapperExpression
@@ -14,6 +20,7 @@ Parent: Expression
 Id: mapper-expression
 Title: "Mapper Expression"
 Description: "Expression constrained to mapper languages (fpml, jute) with no reference"
+* insert BedaLicense
 * language from MapperLanguageVS (required)
 * expression 1..1
 * reference 0..0
@@ -37,6 +44,7 @@ Extension: QuestionnaireMapper
 Id: questionnaire-mapper
 Title: "Questionnaire Mapper"
 Description: "TODO: WRITE DESCRIPTION"
+* insert BedaLicense
 * value[x] only Reference or MapperExpression
 * valueReference ^short = "Reference to Aidbox Mapping custom resource"
 * valueExpression ^short = "Inline mapping expression"

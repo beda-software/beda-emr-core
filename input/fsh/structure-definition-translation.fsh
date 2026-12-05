@@ -1,7 +1,12 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 Extension: Translation
 Id: translation
 Title: "Translation"
 Description: "Language translation from base language of resource to another language, used to provide translations for strings, including markdown. Generally, the type of the translation extension SHOULD match that of the element being extended."
+* insert BedaLicense
 * ^url = "http://hl7.org/fhir/StructureDefinition/translation"
 * extension contains
     lang 1..1 and

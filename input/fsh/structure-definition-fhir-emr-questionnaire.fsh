@@ -1,9 +1,14 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 Profile: BedaEMRQuestionnaire
 Id: fhir-emr-questionnaire
 Title: "Beda EMR Questionnaire"
 Parent: Questionnaire
 Description: "Profile of the Questionnaire resource that contains SDC extensions along with Beda EMR custom extensions"
 
+* insert BedaLicense
 * extension contains QuestionnaireMapper named mapping 0..*
 * extension contains http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assembledFrom named assembledFrom 0..1
 * extension contains http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-sourceQueries named sourceQueries 0..1
