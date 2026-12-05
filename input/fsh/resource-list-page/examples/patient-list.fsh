@@ -11,6 +11,8 @@ Usage: #example
   * text = "Name"
   * type = #string
   * extension[entryFormat].valueString = "Find patient"
+* insert TitleTranslation(item[0].text, de, Name)
+* insert TitleTranslation(item[0].extension[entryFormat].valueString, de, Patient suchen)
 * item[+]
   * linkId = "assessment"
   * text = "Passed assessment"
@@ -30,13 +32,26 @@ Usage: #example
 * insert Tag(width, 150px)
 * insert Column(ssn, SSN, [[identifier.where(system = 'http://hl7.org/fhir/sid/us-ssn').value.first()]])
 * insert Tag(width, 250px)
+* insert Column(status, Status, [[iif(active = false, 'inactive', 'active')]])
+* insert Tag(itemControl, status-tag)
+* insert Tag(valueSet, https://emr-core.beda.software/ValueSet/record-status)
+* insert Tag(title:de, Status)
+* insert Column(phone, Phone, [[telecom.where(system = 'phone').value.first()]])
+* insert Tag(hidden, true)
+* insert Tag(title:de, Telefon)
 
 Instance: patient-list
 InstanceOf: ResourceListPage
 Title: "Patient list"
-Description: "PatientListDefault (src/containers/PatientList) for admin, receptionist and patient roles."
+Description: """
+PatientListDefault (src/containers/PatientList) for admin, receptionist and patient roles.
+Also shows the newer features: a header action that passes the filters to the create form and opens the created
+patient (explicit placement, launch context name, on success route), a wide edit modal, a CSV export of the selected
+rows and a German title.
+"""
 Usage: #example
 * insert PageMeta(patient-list, PatientList, Patients)
+* insert TitleTranslation(title, de, Patienten)
 * type = ResourceListPageTypeCS#page
 * insert ForRole(admin)
 * insert ForRole(receptionist)
@@ -56,6 +71,23 @@ Usage: #example
   * title = "Add patient"
   * extension[icon].valueCode = #plus
   * definitionCanonical = "https://aidbox.emr.beda.software/fhir/Questionnaire/patient-create"
+* insert TitleTranslation(action[0].action[0].title, de, Patient hinzufügen)
+* action[0].action[+]
+  * title = "Create from search"
+  * extension[placement].valueCode = #header
+  * extension[onSuccessRoute].valueExpression
+    * language = #text/fhirpath
+    * expression = "'/patients/' + %extracted.entry.response.location.where(startsWith('Patient/')).first().split('/')[1]"
+  * input[0].type = #Parameters
+  * input[0].extension[value].valueExpression
+    * language = #text/fhirpath
+    * expression = "%filters"
+  * input[0].extension[name].valueCoding = PageContextCS#filters
+  * definitionCanonical = "https://aidbox.emr.beda.software/fhir/Questionnaire/patient-create"
+  * condition[0].kind = #applicability
+  * condition[0].expression
+    * language = #text/fhirpath
+    * expression = "%filters.parameter.where(name = 'name').value.exists()"
 * action[0].action[+]
   * title = "Chart"
   * input[0].type = #Patient
@@ -76,8 +108,14 @@ Usage: #example
     * expression = "'/patients/' + %resource.id + '/forms'"
 * action[0].action[+]
   * title = "Edit"
+  * extension[modalWidth].valueString = "760px"
   * input[0].type = #Patient
   * definitionCanonical = "https://aidbox.emr.beda.software/fhir/Questionnaire/patient-edit"
+* action[0].action[+]
+  * title = "Export CSV"
+  * extension[placement].valueCode = #batch
+  * extension[component].valueCode = ComponentCS#export-csv
+  * input[0].type = #Bundle
 
 Instance: patient-list-consent-view
 InstanceOf: ResourceListView

@@ -88,6 +88,7 @@ parameters:
 menu:
   Home: index.html
   Resource List Page: resource-list-page.html
+  Resource Detail Page: resource-detail-page.html
   Artifacts: artifacts.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮

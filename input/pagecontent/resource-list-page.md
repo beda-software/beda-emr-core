@@ -12,7 +12,16 @@ A page is three canonical resources, linked by URL:
 
 The PlanDefinition points to the others with `relatedArtifact` labelled `filters`, `view` and `report`. A filter Questionnaire or a view can be shared by several pages: both patient lists use one filter Questionnaire, the questionnaire list and the forms library use one view.
 
-`PlanDefinition.type` is `page` for `ResourceListPage` and `content` for `ResourceListPageContent`. `useContext` with code `user` chooses the page for a [user role](CodeSystem-user-role.html): the practitioner patient list lists Consents, the other roles list Patients.
+`PlanDefinition.type` says how the list is shown:
+
+| Type | Shown as |
+|---|---|
+| `page` | `ResourceListPage`: a page with title, header actions and search bar |
+| `content` | `ResourceListPageContent`: a list embedded into another page, such as a tab of a [detail page](resource-detail-page.html) |
+| `card` | A dashboard card of a detail page: title, header actions and a small table, no search bar or paging |
+| `actions` | Only buttons, for the header of a detail page: the root action `input` is the page resource; no query and no view |
+
+`useContext` with code `user` chooses the page for a role: the practitioner patient list lists Consents, the other roles list Patients. [User Role](CodeSystem-user-role.html) has the default roles; a project with other roles uses its own code system, and `%role` is the code either way.
 
 ### Search
 
@@ -22,6 +31,8 @@ The single root action is the list. Its `input` is the search:
 * `cqf-expression` (`application/x-fhir-query`): the query with includes, fixed parameters and filters;
 * `sort`: the default sort, `path` is a search parameter name;
 * `limit`: the page size.
+
+When the rows are a tree, the [Resource List Rows](StructureDefinition-resource-list-rows.html) extension on the `input` takes them from the search Bundle: `primary` are the top-level rows (default: the matched entries) and `children` the nested rows of each row (`%resource`), for example locations and the rooms the search included with `_revinclude`. See the [location list](PlanDefinition-location-list.html).
 
 The renderer appends `_sort` (the default sort or the column the user sorted by), `_count` and `_page` to the query and evaluates it again whenever the filters, the sort or the page change.
 
@@ -52,17 +63,25 @@ Values are rendered by their FHIR type: HumanName, Period, date, Money, Codeable
 | `width` | CSS width, for example `220px` or `15%` |
 | `sort` | The search parameter for sorting by this column |
 | `filter` | The `linkId` of a filter shown in this column header |
+| `hidden` | `true`: the column is not shown until the user picks it in the column picker. A page with a hidden column shows the picker; the choice is kept per user and page URL |
+| `valueSet` | Canonical URL of a ValueSet with the label (`display`, `designation` for other languages) and color ([Display Color](StructureDefinition-display-color.html)) of each code; used by the `status-tag` control |
+| `title:{language}` | The column title in another language, for example `title:de` |
 
-The report is a ViewDefinition with `resource` = `Bundle`, evaluated once over the search Bundle; each column is one title and value above the table.
+The `status-tag` control shows any status as a colored tag from its ValueSet, so a new resource type needs a ValueSet, not a new control. See the status column of the [patient list](Binary-patient-list-view.html) and [Record Status](ValueSet-record-status.html).
+
+The report is a ViewDefinition with `resource` = `Bundle`, evaluated once over the search Bundle; each column is one title and value above the table. It sees only the current page of results.
+
+List views are evaluated by the EMR client: they use full FHIRPath (`resolve()`, `%bundle`, `|`, `&`, `iif`) and the page variables, which SQL on FHIR does not allow. A server that keeps ViewDefinitions in a registry for reports, such as Aidbox, must not materialize or `$run` list views; keep report views and list views apart.
 
 ### Actions
 
-Child actions of the list are buttons. What an action does:
+Child actions of the list are buttons. An action does exactly one of:
 
-* `definitionCanonical`: opens the Questionnaire in a modal and reloads the list after it is saved;
-* `definitionUri`: navigates to the route, either fixed or computed by a `cqf-expression`. An absolute URL opens outside the EMR.
+* `definitionCanonical`: opens the Questionnaire in a modal and reloads the list after it is saved. [Action On Success Route](StructureDefinition-action-on-success-route.html) navigates instead of reloading, for example to the created resource (`%extracted` is the extraction result); [Action Modal Width](StructureDefinition-action-modal-width.html) widens the modal;
+* `definitionUri`: navigates to the route, either fixed or computed by a `cqf-expression`. An absolute URL opens outside the EMR;
+* the [Component](StructureDefinition-component.html) extension: runs a component of the renderer. [Component](CodeSystem-component.html) has the built-in ones, such as `export-csv` (a batch action that downloads the selected rows with the visible columns of the view). A project registers its own components, such as a file download or a copy of a resource, under codes of its own code system.
 
-Where an action is shown follows from its `input`:
+Where an action is shown is set by [Action Placement](StructureDefinition-action-placement.html) (`header`, `record`, `batch`). Without it, it follows from the `input`:
 
 | `input` | Placement | Launch context |
 |---|---|---|
@@ -70,7 +89,11 @@ Where an action is shown follows from its `input`:
 | listed resource type | Each row | Page context and the row |
 | `Bundle` | Batch actions for selected rows | Page context and the selected rows |
 
-An `input` with a `cqf-expression` adds a computed launch context resource, for example the Medication of a prescription. Launch context resources are matched to the launch context of the target Questionnaire by resource type. `condition` (`applicability`) hides an action for a role or a row, and the [Action Icon](StructureDefinition-action-icon.html) extension sets the button icon.
+An `input` with a `cqf-expression` adds a computed launch context resource, for example the Medication of a prescription. Launch context resources are matched to the launch context of the target Questionnaire by resource type, or by name when the `input` has [Launch Context Name](StructureDefinition-launch-context-name.html). The patient list passes `%filters` to the create form this way, so the form is prefilled with the search text; its placement is set explicitly because the input alone would not say header. `condition` (`applicability`) hides an action for a role or a row, and the [Action Icon](StructureDefinition-action-icon.html) extension sets the button icon.
+
+### Translations
+
+Titles are translated with the standard [translation](http://hl7.org/fhir/extensions/StructureDefinition-translation.html) extension: `PlanDefinition.title`, `action.title`, filter `item.text` and `entryFormat`. Column titles are translated with `title:{language}` tags, labels of codes with ValueSet `designation`s.
 
 ### Variables
 
@@ -105,5 +128,10 @@ Every list of Beda EMR is an example. Magic search and AI Chart pages are genera
 | `containers/PatientDetails/new.tsx` | [Patient encounters (new patient details)](PlanDefinition-patient-encounters-new.html) | [Patient encounters filters (new patient details)](Questionnaire-patient-encounters-new-filters.html) | [Patient encounters columns (new patient details)](Binary-patient-encounters-new-view.html) | [Patient encounters report (new patient details)](Binary-patient-encounters-new-report.html) |
 | `containers/MagicSearchPage` | [Magic search result (generated example)](PlanDefinition-magic-search-example.html) |  | [Magic search columns (generated example)](Binary-magic-search-example-view.html) |  |
 | `containers/AIChart/AIChartResourceList.tsx` | [AI Chart blood pressure widget (generated example)](PlanDefinition-ai-chart-blood-pressure.html) | [AI Chart widget context](Questionnaire-ai-chart-blood-pressure-context.html) | [AI Chart blood pressure columns (generated example)](Binary-ai-chart-blood-pressure-view.html) |  |
+| Tree example | [Location list](PlanDefinition-location-list.html) | [Location list filters](Questionnaire-location-list-filters.html) | [Location list columns](Binary-location-list-view.html) |  |
+| [Patient chart](Composition-patient-chart.html) card | [Patient conditions](PlanDefinition-patient-conditions.html) | [Patient conditions context](Questionnaire-patient-conditions-context.html) | [Patient conditions columns](Binary-patient-conditions-view.html) |  |
+| [Patient chart](Composition-patient-chart.html) header | [Patient chart actions](PlanDefinition-patient-chart-actions.html) |  |  |  |
+| [Encounter page](Composition-encounter-page.html) list | [Encounter observations](PlanDefinition-encounter-observations.html) | [Encounter observations context](Questionnaire-encounter-observations-context.html) | [Encounter observations columns](Binary-encounter-observations-view.html) |  |
+| [Encounter page](Composition-encounter-page.html) banner | [Encounter actions](PlanDefinition-encounter-actions.html) |  |  |  |
 
 The Invoice list, Invoice details and Medication list pages are kept out of the build in `input/fsh-excluded`: the IG Publisher used by this guide fails to convert a PlanDefinition that lists Invoice or MedicationKnowledge. Their filter Questionnaires and views are included.

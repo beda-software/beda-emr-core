@@ -47,6 +47,11 @@ RuleSet: QuestionnaireBuilderActions
   * definitionUri.extension[route].valueExpression
     * language = #text/fhirpath
     * expression = "'/questionnaires/' + %resource.id + '/aidbox-forms-builder/edit'"
+* action[0].action[+]
+  * title = "Duplicate"
+  * extension[placement].valueCode = #record
+  * input[0].type = #Questionnaire
+  * extension[component].valueCode = ExampleComponentCS#questionnaire-duplicate
 
 Instance: questionnaire-list
 InstanceOf: ResourceListPage

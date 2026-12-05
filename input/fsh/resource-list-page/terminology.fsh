@@ -6,6 +6,8 @@ Description: "How a resource list page is shown in Beda EMR."
 * ^experimental = false
 * #page "Page" "A standalone page with a header: title, header actions and search bar (ResourceListPage)."
 * #content "Content" "A list embedded into another page, for example a tab of the patient chart (ResourceListPageContent)."
+* #card "Card" "A list shown as a dashboard card of a detail page: a title, header actions and a small table, no search bar or paging."
+* #actions "Actions" "Only buttons, for the header of a detail page: the root action input is the page resource, there is no search and no view."
 
 ValueSet: ResourceListPageTypeVS
 Id: resource-list-page-type
@@ -24,6 +26,9 @@ Description: "Names of ViewDefinition column tags that a resource list page rend
 * #width "Width" "Column width as a CSS length, for example 220px or 15%."
 * #sort "Sort" "The column is sortable; the tag value is the search parameter used in _sort."
 * #filter "Filter" "The filter with this linkId in the page's filter Questionnaire is also shown in the column header."
+* #hidden "Hidden" "With value true the column is not shown until the user picks it. A page with a hidden column shows a column picker; the choice is kept per user and page URL."
+* #valueSet "Value set" "Canonical URL of a ValueSet that gives the label (display, designations for other languages) and the color (Display Color extension) of each code of the column value. Used by the status-tag item control."
+* #title "Title translation" "Column title in another language. The tag name is title:{language}, for example title:de; the value is the title."
 
 ValueSet: ResourceListColumnTagVS
 Id: resource-list-column-tag
@@ -42,6 +47,7 @@ Description: "Widgets for ViewDefinition columns whose value can not be rendered
 * #invoice-status "Invoice status" "Humanized Invoice.status."
 * #active-status "Active status" "Active or Inactive, for a boolean active flag."
 * #money "Money" "A decimal amount formatted as money."
+* #status-tag "Status tag" "A colored tag for a code: label and color come from the ValueSet of the column valueSet tag. Replaces a dedicated control per status type."
 
 ValueSet: ResourceListColumnControlVS
 Id: resource-list-column-control
@@ -65,10 +71,45 @@ Description: "Icons for action buttons of resource list pages."
 * ^experimental = false
 * include codes from system ActionIconCS
 
+CodeSystem: ActionPlacementCS
+Id: action-placement
+Title: "Action Placements"
+Description: "Where an action of a resource list page is shown."
+* ^caseSensitive = true
+* ^experimental = false
+* #header "Header" "In the page header (or the card header). Launch context: the page context."
+* #record "Record" "On each row. Launch context: the page context and the row (%resource)."
+* #batch "Batch" "Above the table, for the selected rows. Launch context: the page context and a Bundle of the selected rows."
+
+ValueSet: ActionPlacementVS
+Id: action-placement
+Title: "Action Placement Value Set"
+Description: "Where an action of a resource list page is shown."
+* ^experimental = false
+* include codes from system ActionPlacementCS
+
+CodeSystem: ComponentCS
+Id: component
+Title: "Components"
+Description: """
+Components every renderer provides. A project adds its own components in its own code system and registers them in its renderer;
+the Component value set is extensible for that reason.
+"""
+* ^caseSensitive = true
+* ^experimental = false
+* #export-csv "Export CSV" "Batch action: downloads the selected rows as CSV, one column per visible column of the page view, titles from the column descriptions."
+
+ValueSet: ComponentVS
+Id: component
+Title: "Component Value Set"
+Description: "Components of a resource list or detail page renderer. Extensible: projects add codes of their own components."
+* ^experimental = false
+* include codes from system ComponentCS
+
 CodeSystem: UserRoleCS
 Id: user-role
 Title: "User Role"
-Description: "Roles of Beda EMR users, used in useContext to choose the page for a role."
+Description: "Default roles of Beda EMR users, used in useContext to choose the page for a role. A project with other roles uses its own code system in useContext; %role is the code either way."
 * ^caseSensitive = true
 * ^experimental = false
 * #admin "Admin"
@@ -91,3 +132,4 @@ Description: "Launch context names for resources that a host page passes to an e
 * ^experimental = false
 * #medicationKnowledge "Medication knowledge" "The MedicationKnowledge whose details page shows the list."
 * #invoice "Invoice" "The Invoice whose details page shows the list."
+* #filters "Filters" "The Parameters with the current filter values (%filters), for example to prefill a create form with the search text."

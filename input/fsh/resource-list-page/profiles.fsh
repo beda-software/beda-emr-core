@@ -6,29 +6,34 @@ Description: """
 A resource list page of Beda EMR: a table of FHIR resources with filters, sorting, paging and actions.
 It replaces the TypeScript props of the ResourceListPage and ResourceListPageContent uber components.
 
+* `type` says how the list is shown: a page, content of another page, a dashboard card, or only the buttons of a detail page header.
 * `relatedArtifact` links the page to its filter Questionnaire (`filters`), its columns ViewDefinition (`view`)
   and an optional summary ViewDefinition over the search Bundle (`report`).
-* The only root `action` is the list itself: its `input` is the search (resource type, x-fhir-query, default sort, page size).
-* Child actions are the buttons. Their `input` says where they are shown: no input is a header action,
+* The only root `action` is the list itself: its `input` is the search (resource type, x-fhir-query, default sort, page size)
+  and, when the rows are a tree, how rows and their children are taken from the search Bundle.
+* Child actions are the buttons. Each opens a Questionnaire, navigates to a route, or runs a named component.
+  The Action Placement extension says where it is shown; without it, its `input` does: no input is a header action,
   an input of the listed resource type is a record action, an input of type Bundle is a batch action.
+* Titles are translated with the standard translation extension on `title` and `action.title`.
 """
 * url 1..1
 * name 1..1
 * type 1..1
 * type from ResourceListPageTypeVS (required)
-* useContext ^short = "Roles the page is for (code = usage-context-type#user, value = a User Role)"
+* useContext ^short = "Roles the page is for (code = usage-context-type#user, value = a User Role or a project role)"
+* obeys rlp-2
 
 * relatedArtifact ^slicing.discriminator.type = #value
 * relatedArtifact ^slicing.discriminator.path = "label"
 * relatedArtifact ^slicing.rules = #open
 * relatedArtifact ^slicing.description = "Artifacts of the page, by label"
-* relatedArtifact contains filters 0..1 and view 1..1 and report 0..1
+* relatedArtifact contains filters 0..1 and view 0..1 and report 0..1
 * relatedArtifact[filters] ^short = "Filter Questionnaire (Resource List Filters); also declares the page launch context"
 * relatedArtifact[filters].label 1..1
 * relatedArtifact[filters].label = "filters"
 * relatedArtifact[filters].type = #depends-on
 * relatedArtifact[filters].resource 1..1
-* relatedArtifact[view] ^short = "Columns ViewDefinition (Resource List View) over the listed resource"
+* relatedArtifact[view] ^short = "Columns ViewDefinition (Resource List View) over the listed resource; required unless type = actions"
 * relatedArtifact[view].label 1..1
 * relatedArtifact[view].label = "view"
 * relatedArtifact[view].type = #depends-on
@@ -43,25 +48,36 @@ It replaces the TypeScript props of the ResourceListPage and ResourceListPageCon
 * action ^short = "The list"
 * action.input 1..1
 * action.input ^short = "The search"
-* action.input.type ^short = "Listed resource type"
-* action.input.extension contains $cqf-expression named query 1..1
-* action.input.extension[query] ^short = "Search as x-fhir-query; renderer appends _sort, _count and _page"
+* action.input.type ^short = "Listed resource type (for type = actions: the page resource type)"
+* action.input.extension contains $cqf-expression named query 0..1 and ResourceListRows named rows 0..1
+* action.input.extension[query] ^short = "Search as x-fhir-query; renderer appends _sort, _count and _page. Required unless type = actions"
 * action.input.extension[query].valueExpression.language = #application/x-fhir-query
+* action.input.extension[rows] ^short = "Top-level rows and nested rows from the search Bundle, for trees such as locations and their rooms"
 * action.input.sort ^short = "Default sort; path is a search parameter name"
 * action.input.limit ^short = "Page size (_count)"
 * action.definition[x] 0..0
 * action.condition 0..0
 
 * action.action ^short = "Header, record and batch actions"
-* action.action obeys rlp-1
+* action.action obeys rlp-1 and rlp-3
 * action.action.title 1..1
-* action.action.extension contains ActionIcon named icon 0..1
+* action.action.extension contains
+    ActionIcon named icon 0..1 and
+    ActionPlacement named placement 0..1 and
+    Component named component 0..1 and
+    ActionOnSuccessRoute named onSuccessRoute 0..1 and
+    ActionModalWidth named modalWidth 0..1
+* action.action.extension[placement] ^short = "header | record | batch; overrides the placement that follows from input"
+* action.action.extension[component] ^short = "Named component to run instead of a Questionnaire or a route, for example export-csv"
+* action.action.extension[onSuccessRoute] ^short = "Route to open after the Questionnaire is saved, instead of reloading the list"
+* action.action.extension[modalWidth] ^short = "Width of the Questionnaire modal"
 * action.action.input ^short = "Data the action acts on: none (header), listed resource type (record) or Bundle (batch); with an expression, extra launch context"
-* action.action.input.extension contains $cqf-expression named value 0..1
+* action.action.input.extension contains $cqf-expression named value 0..1 and LaunchContextName named name 0..1
 * action.action.input.extension[value] ^short = "FHIRPath that computes an extra launch context resource"
 * action.action.input.extension[value].valueExpression.language = #text/fhirpath
+* action.action.input.extension[name] ^short = "Launch context name of the target Questionnaire; default: matched by resource type"
 * action.action.definition[x] only canonical or uri
-* action.action.definition[x] ^short = "Questionnaire to open (canonical) or route to navigate to (uri)"
+* action.action.definition[x] ^short = "Questionnaire to open (canonical) or route to navigate to (uri); absent for a component action"
 * action.action.definitionUri.extension contains $cqf-expression named route 0..1
 * action.action.definitionUri.extension[route] ^short = "FHIRPath that computes the route"
 * action.action.definitionUri.extension[route].valueExpression.language = #text/fhirpath
@@ -71,8 +87,18 @@ It replaces the TypeScript props of the ResourceListPage and ResourceListPageCon
 * action.action.action 0..0
 
 Invariant: rlp-1
-Description: "An action either opens a Questionnaire (definitionCanonical) or navigates to a route (definitionUri, as a value or a cqf-expression)"
-Expression: "definition.exists()"
+Description: "An action opens a Questionnaire (definitionCanonical), navigates to a route (definitionUri, as a value or a cqf-expression) or runs a component, exactly one of them"
+Expression: "definition.exists() xor extension('https://emr-core.beda.software/StructureDefinition/component').exists()"
+Severity: #error
+
+Invariant: rlp-2
+Description: "A page that is not only actions has a search query and a columns view"
+Expression: "type.coding.where(code = 'actions').exists() or (relatedArtifact.where(label = 'view').exists() and action.input.extension('http://hl7.org/fhir/StructureDefinition/cqf-expression').exists())"
+Severity: #error
+
+Invariant: rlp-3
+Description: "On success route and modal width apply only to an action that opens a Questionnaire"
+Expression: "(extension('https://emr-core.beda.software/StructureDefinition/action-on-success-route').exists() or extension('https://emr-core.beda.software/StructureDefinition/action-modal-width').exists()) implies definition.ofType(canonical).exists()"
 Severity: #error
 
 Profile: ResourceListFilters
@@ -143,17 +169,28 @@ The columns of a resource list page.
 
 * Each row is the listed resource (or each `forEach` element). Paths are FHIRPath; besides the row they can use
   `%bundle` (the search Bundle, for `resolve()` of included resources) and the page variables.
-* `description` is the column title.
-* Column `tag`s carry rendering hints from the Resource List Column Tag code system: `itemControl`, `width`, `sort`, `filter`.
+* `description` is the column title; `title:{language}` tags translate it.
+* Column `tag`s carry rendering hints from the Resource List Column Tag code system: `itemControl`, `width`, `sort`, `filter`,
+  `hidden`, `valueSet` and `title:{language}`.
 * The same profile describes the report: a view with `resource` = Bundle, evaluated once over the search Bundle.
+
+These views are evaluated by the EMR client with full FHIRPath and the page variables, which is more than SQL on FHIR allows
+(`resolve()`, `%bundle`, `|`, `&`, `iif`). They are not meant for a SQL on FHIR runner: a server that keeps ViewDefinitions in a
+registry (for example Aidbox, for reports) must not materialize or `$run` them. Keep report views and list views apart.
 """
 * url 1..1
 * name 1..1
+* select.column obeys rlv-2
 * select.column.description 1..1
 * select.column.description ^short = "Column title"
 * select.column.tag obeys rlv-1
 
 Invariant: rlv-1
-Description: "Tag name is one of itemControl, width, sort, filter"
-Expression: "name in ('itemControl' | 'width' | 'sort' | 'filter')"
+Description: "Tag name is one of itemControl, width, sort, filter, hidden, valueSet or title:{language}"
+Expression: "name in ('itemControl' | 'width' | 'sort' | 'filter' | 'hidden' | 'valueSet') or name.startsWith('title:')"
+Severity: #error
+
+Invariant: rlv-2
+Description: "A status-tag column names the ValueSet of its codes in a valueSet tag"
+Expression: "tag.where(name = 'itemControl' and value = 'status-tag').exists() implies tag.where(name = 'valueSet').exists()"
 Severity: #error

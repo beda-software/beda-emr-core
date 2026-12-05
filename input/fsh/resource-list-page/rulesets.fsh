@@ -55,3 +55,7 @@ RuleSet: Column(name, title, path)
 RuleSet: Tag(name, value)
 * select[0].column[=].tag[+].name = "{name}"
 * select[0].column[=].tag[=].value = "{value}"
+
+RuleSet: TitleTranslation(path, lang, text)
+* {path}.extension[$translation][+].extension[lang].valueCode = #{lang}
+* {path}.extension[$translation][=].extension[content].valueString = "{text}"
