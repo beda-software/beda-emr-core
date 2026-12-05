@@ -1,0 +1,123 @@
+{
+  "resourceType": "Composition",
+  "id": "test-detail-invalid-rdp-4",
+  "meta": {
+    "profile": [
+      "https://emr-core.beda.software/StructureDefinition/resource-detail-page"
+    ]
+  },
+  "extension": [
+    {
+      "url": "https://emr-core.beda.software/StructureDefinition/page-subject",
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext",
+            "code": "patient"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Patient"
+        }
+      ]
+    }
+  ],
+  "identifier": {
+    "system": "https://emr-core.beda.software/resource-detail-page",
+    "value": "test-detail-page"
+  },
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "system": "https://emr-core.beda.software/CodeSystem/page-element",
+        "code": "page"
+      }
+    ]
+  },
+  "date": "2026-12-05",
+  "author": [
+    {
+      "display": "Test"
+    }
+  ],
+  "title": "Test detail page",
+  "section": [
+    {
+      "title": "Overview",
+      "code": {
+        "coding": [
+          {
+            "system": "https://emr-core.beda.software/CodeSystem/page-element",
+            "code": "tab"
+          }
+        ]
+      },
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Overview.</div>"
+      },
+      "extension": [
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/section-path",
+          "valueString": "overview"
+        }
+      ],
+      "section": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "https://emr-core.beda.software/CodeSystem/page-element",
+                "code": "area-left"
+              }
+            ]
+          },
+          "text": {
+            "status": "additional",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Left.</div>"
+          },
+          "section": [
+            {
+              "title": "Conditions",
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://emr-core.beda.software/CodeSystem/page-element",
+                    "code": "card"
+                  }
+                ]
+              },
+              "text": {
+                "status": "additional",
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Conditions.</div>"
+              },
+              "extension": [
+                {
+                  "url": "https://emr-core.beda.software/StructureDefinition/section-artifact",
+                  "valueCanonical": "https://emr-core.beda.software/PlanDefinition/patient-conditions"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "https://emr-core.beda.software/CodeSystem/page-element",
+            "code": "title"
+          }
+        ]
+      },
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">No value.</div>"
+      }
+    }
+  ]
+}

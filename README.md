@@ -47,6 +47,15 @@ bash tests/validate.sh
 
 The script passes all five fixtures to the validator together, splits the output by file, and reports PASS/FAIL for each expected error or clean result.
 
+Resource list and detail page fixtures (`tests/pages`) need only SUSHI output, not a full IG build:
+
+```bash
+sushi build .
+bash tests/validate_pages.sh
+```
+
+Each `*-valid*.json` fixture must validate without errors; each `*-invalid-*.json` fixture breaks one rule and must fail with exactly that error (for example `page-invalid-rlp-2.json` with the `rlp-2` invariant).
+
 ### Option 2: HAPI FHIR JPA Server (Docker)
 
 Requires Docker and a built IG (`output/package.tgz` produced by `_genonce.sh`).
