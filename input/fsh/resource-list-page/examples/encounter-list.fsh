@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 // src/containers/EncounterList
 
 Instance: encounter-list-filters

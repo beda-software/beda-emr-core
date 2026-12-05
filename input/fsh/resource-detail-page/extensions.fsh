@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 Extension: PageSubject
 Id: page-subject
 Title: "Page Subject"
@@ -6,6 +10,7 @@ The resource a detail page is about. The renderer reads `{type}/{id}` with the i
 available as `%resource` and as `%{name}`, for example `%patient`.
 """
 Context: Composition
+* insert BedaLicense
 * extension contains name 1..1 and type 1..1
 * extension[name].value[x] only Coding
 * extension[name].valueCoding from http://hl7.org/fhir/uv/sdc/ValueSet/launchContext (extensible)
@@ -25,6 +30,7 @@ visible in that section and its subsections. Embedded lists get every variable w
 of their filter Questionnaire.
 """
 Context: Composition, Composition.section
+* insert BedaLicense
 * value[x] only Expression
 * valueExpression 1..1
 * valueExpression.name 1..1
@@ -34,6 +40,7 @@ ValueSet: PageVariableLanguageVS
 Id: page-variable-language
 Title: "Page Variable Language"
 Description: "Languages of a page variable: FHIRPath or an x-fhir-query search."
+* insert BedaLicense
 * ^experimental = false
 * urn:ietf:bcp:13#text/fhirpath
 * urn:ietf:bcp:13#application/x-fhir-query
@@ -43,6 +50,7 @@ Id: section-path
 Title: "Section Path"
 Description: "Route path of a tab or a nested route, relative to the page, for example encounters or :encounterId. The first tab is also shown when the route names no tab."
 Context: Composition.section
+* insert BedaLicense
 * value[x] only string
 * valueString 1..1
 
@@ -51,6 +59,7 @@ Id: section-condition
 Title: "Section Condition"
 Description: "FHIRPath: the section is shown only when true, for example a banner for an archived record or a tab for some roles (%role)."
 Context: Composition.section
+* insert BedaLicense
 * value[x] only Expression
 * valueExpression 1..1
 * valueExpression.language = #text/fhirpath
@@ -60,6 +69,7 @@ Id: section-value
 Title: "Section Value"
 Description: "FHIRPath that computes what a title, text or status section shows."
 Context: Composition.section
+* insert BedaLicense
 * value[x] only Expression
 * valueExpression 1..1
 * valueExpression.language = #text/fhirpath
@@ -72,5 +82,6 @@ The definition a section shows: a Resource List Page (type content for a list, c
 or, for a status section, the ValueSet with the labels and colors of its codes.
 """
 Context: Composition.section
+* insert BedaLicense
 * value[x] only canonical
 * valueCanonical 1..1

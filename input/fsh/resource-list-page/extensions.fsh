@@ -1,8 +1,13 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 Extension: ActionIcon
 Id: action-icon
 Title: "Action Icon"
 Description: "Icon shown on the button of a resource list page action."
 Context: PlanDefinition.action, PlanDefinition.action.action
+* insert BedaLicense
 * value[x] only code
 * valueCode 1..1
 * valueCode from ActionIconVS (extensible)
@@ -16,6 +21,7 @@ Without it the placement follows from the action `input` (none: header, listed r
 Use it when that is ambiguous, for example a header action that passes a computed resource of the listed type.
 """
 Context: PlanDefinition.action.action
+* insert BedaLicense
 * value[x] only code
 * valueCode 1..1
 * valueCode from ActionPlacementVS (required)
@@ -29,6 +35,7 @@ preview, a copy of a resource), a widget of a detail page, a nested route. Codes
 (components every renderer provides) or from a code system of the project (components the project registers in its renderer).
 """
 Context: PlanDefinition.action.action, Composition.section
+* insert BedaLicense
 * value[x] only code
 * valueCode 1..1
 * valueCode from ComponentVS (extensible)
@@ -42,6 +49,7 @@ FHIRPath; besides the page variables it can use `%questionnaireResponse` (the sa
 (the transaction-response Bundle of the extraction, when the Questionnaire has a mapping).
 """
 Context: PlanDefinition.action.action
+* insert BedaLicense
 * value[x] only Expression
 * valueExpression 1..1
 * valueExpression.language = #text/fhirpath
@@ -52,6 +60,7 @@ Id: action-modal-width
 Title: "Action Modal Width"
 Description: "Width of the modal that shows the Questionnaire of an action, as a CSS length, for example 760px."
 Context: PlanDefinition.action.action
+* insert BedaLicense
 * value[x] only string
 * valueString 1..1
 
@@ -64,6 +73,7 @@ Without it, input resources are matched to the launch context of the Questionnai
 enough when the Questionnaire takes two resources of the same type or a resource it names differently.
 """
 Context: PlanDefinition.action.action.input
+* insert BedaLicense
 * value[x] only Coding
 * valueCoding 1..1
 * valueCoding from http://hl7.org/fhir/uv/sdc/ValueSet/launchContext (extensible)
@@ -79,6 +89,7 @@ Rows of the table when they are not simply the resources the search matched. FHI
   (`%bundle.entry.resource.ofType(Location).where(partOf.reference = 'Location/' + %resource.id)`).
 """
 Context: PlanDefinition.action.input
+* insert BedaLicense
 * extension contains primary 0..1 and children 0..1
 * extension[primary].value[x] only Expression
 * extension[primary].valueExpression.language = #text/fhirpath
@@ -93,5 +104,6 @@ Color of a code shown as a tag or badge, for example a status. A preset color of
 (success, processing, warning, error, default) or a CSS color.
 """
 Context: ValueSet.compose.include.concept, CodeSystem.concept
+* insert BedaLicense
 * value[x] only string
 * valueString 1..1

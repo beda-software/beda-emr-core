@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 // src/components/PatientEncounter (encounters tab of the patient chart) and the encounter tab of src/containers/PatientDetails/new.tsx
 
 Instance: patient-encounters-context

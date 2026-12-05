@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 Profile: ResourceDetailPage
 Parent: Composition
 Id: resource-detail-page
@@ -15,6 +19,7 @@ Resource List Pages, statuses are ValueSets, forms are Questionnaires opened by 
 Composition has no canonical URL in FHIR R4, so a page is identified by `identifier` (system
 `https://emr-core.beda.software/resource-detail-page`, value = the page id).
 """
+* insert BedaLicense
 * extension contains PageSubject named subject 1..1 and PageVariable named variable 0..*
 * extension[subject] ^short = "The resource the page shows, read by the id in the route"
 * extension[variable] ^short = "Values for the whole page, for example a search for the next appointment"

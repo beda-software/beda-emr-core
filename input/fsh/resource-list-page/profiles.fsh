@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 Profile: ResourceListPage
 Parent: PlanDefinition
 Id: resource-list-page
@@ -16,6 +20,7 @@ It replaces the TypeScript props of the ResourceListPage and ResourceListPageCon
   an input of the listed resource type is a record action, an input of type Bundle is a batch action.
 * Titles are translated with the standard translation extension on `title` and `action.title`.
 """
+* insert BedaLicense
 * url 1..1
 * name 1..1
 * type 1..1
@@ -116,6 +121,7 @@ The filters of a resource list page and the context the page needs. Only what fi
 * `launchContext` declares the resources the host page passes in (for example the patient of a chart tab);
   they are available as variables in the query, the columns and the actions.
 """
+* insert BedaLicense
 * url 1..1
 * name 1..1
 * modifierExtension 0..0
@@ -178,6 +184,7 @@ These views are evaluated by the EMR client with full FHIRPath and the page vari
 (`resolve()`, `%bundle`, `|`, `&`, `iif`). They are not meant for a SQL on FHIR runner: a server that keeps ViewDefinitions in a
 registry (for example Aidbox, for reports) must not materialize or `$run` them. Keep report views and list views apart.
 """
+* insert BedaLicense
 * url 1..1
 * name 1..1
 * select.column obeys rlv-2

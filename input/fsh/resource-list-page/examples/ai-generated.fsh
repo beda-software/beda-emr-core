@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 // src/containers/MagicSearchPage and src/containers/AIChart/AIChartResourceList build their lists at runtime from
 // an AI answer (resource type, search params, columns). With page definitions, the AI answer is a ResourceListPage
 // and a ResourceListView. These are examples of such generated pages.

@@ -1,3 +1,7 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 // Patient chart: a header with title, next appointment, status and actions; an archived banner;
 // an Overview tab with a general information widget and an active conditions card; an Encounters tab with
 // the patient encounters list and a nested encounter route; a Documents tab hidden from patients.

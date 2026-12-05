@@ -1,7 +1,12 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 CodeSystem: ResourceListPageTypeCS
 Id: resource-list-page-type
 Title: "Resource List Page Type"
 Description: "How a resource list page is shown in Beda EMR."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #page "Page" "A standalone page with a header: title, header actions and search bar (ResourceListPage)."
@@ -13,6 +18,7 @@ ValueSet: ResourceListPageTypeVS
 Id: resource-list-page-type
 Title: "Resource List Page Type Value Set"
 Description: "How a resource list page is shown in Beda EMR."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system ResourceListPageTypeCS
 
@@ -20,6 +26,7 @@ CodeSystem: ResourceListColumnTagCS
 Id: resource-list-column-tag
 Title: "Resource List Column Tag"
 Description: "Names of ViewDefinition column tags that a resource list page renderer understands."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #itemControl "Item control" "Widget that renders the column value; the tag value is a code from the Resource List Column Control code system. Without it, the value is rendered by its FHIR type (HumanName, Period, date, dateTime, CodeableConcept, Reference and so on)."
@@ -34,6 +41,7 @@ ValueSet: ResourceListColumnTagVS
 Id: resource-list-column-tag
 Title: "Resource List Column Tag Value Set"
 Description: "Names of ViewDefinition column tags that a resource list page renderer understands."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system ResourceListColumnTagCS
 
@@ -41,6 +49,7 @@ CodeSystem: ResourceListColumnControlCS
 Id: resource-list-column-control
 Title: "Resource List Column Control"
 Description: "Widgets for ViewDefinition columns whose value can not be rendered by its FHIR type alone."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #encounter-status-badge "Encounter status badge" "Colored badge for Encounter.status."
@@ -53,6 +62,7 @@ ValueSet: ResourceListColumnControlVS
 Id: resource-list-column-control
 Title: "Resource List Column Control Value Set"
 Description: "Widgets for ViewDefinition columns whose value can not be rendered by its FHIR type alone."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system ResourceListColumnControlCS
 
@@ -60,6 +70,7 @@ CodeSystem: ActionIconCS
 Id: action-icon
 Title: "Action Icons"
 Description: "Icons for action buttons of resource list pages."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #plus "Plus" "Create something new."
@@ -68,6 +79,7 @@ ValueSet: ActionIconVS
 Id: action-icon
 Title: "Action Icons Value Set"
 Description: "Icons for action buttons of resource list pages."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system ActionIconCS
 
@@ -75,6 +87,7 @@ CodeSystem: ActionPlacementCS
 Id: action-placement
 Title: "Action Placements"
 Description: "Where an action of a resource list page is shown."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #header "Header" "In the page header (or the card header). Launch context: the page context."
@@ -85,6 +98,7 @@ ValueSet: ActionPlacementVS
 Id: action-placement
 Title: "Action Placement Value Set"
 Description: "Where an action of a resource list page is shown."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system ActionPlacementCS
 
@@ -95,6 +109,7 @@ Description: """
 Components every renderer provides. A project adds its own components in its own code system and registers them in its renderer;
 the Component value set is extensible for that reason.
 """
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #export-csv "Export CSV" "Batch action: downloads the selected rows as CSV, one column per visible column of the page view, titles from the column descriptions."
@@ -103,6 +118,7 @@ ValueSet: ComponentVS
 Id: component
 Title: "Component Value Set"
 Description: "Components of a resource list or detail page renderer. Extensible: projects add codes of their own components."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system ComponentCS
 
@@ -110,6 +126,7 @@ CodeSystem: UserRoleCS
 Id: user-role
 Title: "User Role"
 Description: "Default roles of Beda EMR users, used in useContext to choose the page for a role. A project with other roles uses its own code system in useContext; %role is the code either way."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #admin "Admin"
@@ -121,6 +138,7 @@ ValueSet: UserRoleVS
 Id: user-role
 Title: "User Role Value Set"
 Description: "Roles of Beda EMR users."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system UserRoleCS
 
@@ -128,6 +146,7 @@ CodeSystem: PageContextCS
 Id: page-context
 Title: "Page Context"
 Description: "Launch context names for resources that a host page passes to an embedded resource list, in addition to the SDC launch context names."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #medicationKnowledge "Medication knowledge" "The MedicationKnowledge whose details page shows the list."

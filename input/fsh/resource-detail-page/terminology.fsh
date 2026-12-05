@@ -1,7 +1,12 @@
+// Copyright (c) 2025 Ilya Beda, Beda Software (https://beda.software)
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
 CodeSystem: PageElementCS
 Id: page-element
 Title: "Page Element"
 Description: "Elements of a resource detail page: the page itself (Composition.type) and the kinds of its sections (Composition.section.code)."
+* insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #page "Page" "A resource detail page (Composition.type)."
@@ -26,6 +31,7 @@ ValueSet: PageSectionVS
 Id: page-section
 Title: "Page Section Value Set"
 Description: "Kinds of the sections of a resource detail page."
+* insert BedaLicense
 * ^experimental = false
 * include codes from system PageElementCS
 * exclude PageElementCS#page
