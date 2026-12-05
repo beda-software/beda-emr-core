@@ -1,0 +1,71 @@
+name: Release
+
+# Publish a GitHub release (from any branch) to build the IG and attach package.tgz to it.
+# A pre-release tag such as v4.0.0-preview.1 sets the package version from the tag, so no
+# version-bump commit is needed. A regular tag such as v4.0.0 must match `version` in sushi-config.yaml.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: hl7fhir/ig-publisher-base    # use ig publisher base image https://hub.docker.com/r/hl7fhir/ig-publisher-base
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.release.tag_name }}
+    - name: Set IG version from the release tag
+      shell: bash
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+      run: |
+        VERSION="${TAG#v}"
+        CURRENT="$(sed -n 's/^version: *\([^ #]*\).*/\1/p' sushi-config.yaml)"
+        if [[ "$VERSION" == *-* ]]; then
+          echo "Pre-release tag '$TAG': building version $VERSION (sushi-config.yaml has $CURRENT)"
+          sed -i "s/^version: .*/version: $VERSION/" sushi-config.yaml
+        elif [[ "$VERSION" != "$CURRENT" ]]; then
+          echo "::error::Release tag $TAG does not match version $CURRENT in sushi-config.yaml"
+          exit 1
+        fi
+    - name: Update Publisher
+      run: ./_updatePublisher.sh -f -y
+    - name: Install sushi
+      run: npm install -g fsh-sushi
+    - name: Run IG Publisher
+      run: ./_genonce.sh
+    - name: Check package version
+      shell: bash
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+      run: |
+        BUILT="$(tar -xzf output/package.tgz -O package/package.json | sed -n 's/^ *"version" *: *"\([^"]*\)".*/\1/p' | head -1)"
+        if [[ "$BUILT" != "${TAG#v}" ]]; then
+          echo "::error::Built package version $BUILT does not match release tag $TAG"
+          exit 1
+        fi
+    - name: Archive package
+      uses: actions/upload-artifact@v4
+      with:
+        name: package
+        path: output/package.tgz
+
+  upload:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: Download package
+      uses: actions/download-artifact@v4
+      with:
+        name: package
+    - name: Attach package.tgz to the release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ github.event.release.tag_name }}
+      run: gh release upload "$TAG" package.tgz --clobber --repo "$GITHUB_REPOSITORY"

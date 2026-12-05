@@ -26,6 +26,7 @@ publisher:
 #
 dependencies:
   hl7.fhir.uv.sdc: 4.0.0
+  org.sql-on-fhir.ig: 2.0.0
 #   hl7.fhir.us.core: 3.1.0
 #   hl7.fhir.us.mcode:
 #     id: mcode
@@ -86,6 +87,9 @@ parameters:
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
+  Resource List Page: resource-list-page.html
+  Resource Detail Page: resource-detail-page.html
+  App Menu: app-menu.html
   Artifacts: artifacts.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
