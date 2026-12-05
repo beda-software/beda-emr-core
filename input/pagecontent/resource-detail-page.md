@@ -20,7 +20,7 @@ The renderer reads `{type}/{id}` with the id from the route and makes the resour
 
 [Page Variable](StructureDefinition-page-variable.html) computes further values for the whole page or for a section and its subsections, like the SDC `variable` extension of a Questionnaire: `text/fhirpath` gives a value, `application/x-fhir-query` runs a search and gives its Bundle. Variables are evaluated in order and can use the subject and earlier variables, so a search can depend on today's date (`date=ge{{today()}}`), which a GraphDefinition can not.
 
-Embedded lists, cards and actions get the subject and every variable whose name matches a launch context of their filter Questionnaire, and pass them on to the Questionnaires their actions open. Expressions can also use `%user`, `%role` and `%practitioner`.
+Embedded lists, cards and actions get the subject and every variable whose name matches one of their [List Contexts](StructureDefinition-list-context.html), and pass them on to the Questionnaires their actions open. Expressions can also use `%user`, `%role` and `%practitioner`.
 
 ### Sections
 
@@ -61,7 +61,7 @@ The [patient chart](Composition-patient-chart.html):
 
 The [encounter page](Composition-encounter-page.html) shows the rest:
 
-* page variables: an `x-fhir-query` variable finds the patient of the encounter and a FHIRPath variable named `patient` takes it from the Bundle. The [active conditions](PlanDefinition-patient-conditions.html) card declares a `patient` launch context, so it gets that patient, the same card as on the patient chart;
+* page variables: an `x-fhir-query` variable finds the patient of the encounter and a FHIRPath variable named `patient` takes it from the Bundle. The [active conditions](PlanDefinition-patient-conditions.html) card declares a `patient` List Context, so it gets that patient, the same card as on the patient chart;
 * a section variable: the bottom area searches the documents of the encounter for the component in it;
 * a hook component that records the view and renders nothing;
 * a banner with the [encounter actions](PlanDefinition-encounter-actions.html);

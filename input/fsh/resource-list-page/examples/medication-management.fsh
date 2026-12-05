@@ -26,14 +26,6 @@ Usage: #example
 * insert Tag(filter, code)
 * insert Column(cost, Cost, [[cost.first().cost]])
 
-Instance: medication-batches-context
-InstanceOf: ResourceListFilters
-Title: "Medication batches context"
-Description: "The medication batches list has no filters; it needs the MedicationKnowledge of the details page."
-Usage: #example
-* insert FiltersMeta(medication-batches-context, MedicationBatchesContext, Medication batches context)
-* insert LaunchContext(PageContextCS#medicationKnowledge, MedicationKnowledge, The medication whose batches are listed)
-
 Instance: medication-batches-view
 InstanceOf: ResourceListView
 Title: "Medication batch columns"
@@ -64,7 +56,7 @@ Description: "Overview tab of MedicationManagementDetail (src/containers/Medicat
 Usage: #example
 * insert PageMeta(medication-batches, MedicationBatches, Medication batches)
 * type = ResourceListPageTypeCS#content
-* insert FiltersArtifact(medication-batches-context)
+* insert ListContext(PageContextCS#medicationKnowledge, MedicationKnowledge, The medication whose batches are listed)
 * insert ViewArtifact(medication-batches)
 * insert ReportArtifact(medication-batches-report)
 * action[0]

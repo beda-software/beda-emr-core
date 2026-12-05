@@ -5,8 +5,8 @@
 Extension: ActionIcon
 Id: action-icon
 Title: "Action Icon"
-Description: "Icon shown on the button of a resource list page action."
-Context: PlanDefinition.action, PlanDefinition.action.action
+Description: "Icon shown on the button of a resource list page action, or next to an App Menu entry."
+Context: PlanDefinition.action, PlanDefinition.action.action, List.entry
 * insert BedaLicense
 * value[x] only code
 * valueCode 1..1
@@ -34,7 +34,7 @@ A named component of the renderer, for what FHIR resources do not describe: a bu
 preview, a copy of a resource), a widget of a detail page, a nested route. Codes come from the Component code system
 (components every renderer provides) or from a code system of the project (components the project registers in its renderer).
 """
-Context: PlanDefinition.action.action, Composition.section
+Context: PlanDefinition.action.action, Composition.section, List.entry
 * insert BedaLicense
 * value[x] only code
 * valueCode 1..1
@@ -63,6 +63,27 @@ Context: PlanDefinition.action.action
 * insert BedaLicense
 * value[x] only string
 * valueString 1..1
+
+Extension: ListContext
+Id: list-context
+Title: "List Context"
+Description: """
+A resource the host page passes to a resource list page, such as the patient of a chart tab, the encounter of an
+encounter page or the invoice of an invoice page. It is available as `%{name}` in the query, the columns and the actions,
+and is passed on to the Questionnaires the actions open. A detail page passes its subject and every page variable
+whose name matches a declared context. Same shape as the SDC launchContext extension of a Questionnaire.
+"""
+Context: PlanDefinition
+* insert BedaLicense
+* extension contains name 1..1 and type 1..1 and description 0..1
+* extension[name].value[x] only Coding
+* extension[name].valueCoding from http://hl7.org/fhir/uv/sdc/ValueSet/launchContext (extensible)
+* extension[name] ^short = "Variable name, for example patient"
+* extension[type].value[x] only code
+* extension[type].valueCode from http://hl7.org/fhir/ValueSet/resource-types (required)
+* extension[type] ^short = "Resource type"
+* extension[description].value[x] only string
+* extension[description] ^short = "What the page uses it for"
 
 Extension: LaunchContextName
 Id: launch-context-name

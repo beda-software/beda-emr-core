@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validates the resource list page and resource detail page fixtures in tests/pages against the IG profiles.
+# Validates the resource list page, resource detail page and app menu fixtures in tests/pages against the IG profiles.
 #
 # Every *-valid*.json fixture must have no errors. Every *-invalid-*.json fixture must have exactly the error its
 # name stands for (an invariant id or a short pattern), and no other error. detail-invalid-nested-* fixtures check
@@ -38,6 +38,8 @@ import json, os, sys
 EXPECTED = {
     'page-valid': None,
     'page-valid-actions': None,
+    'page-valid-context': None,
+    'filters-invalid-launch-context': 'Questionnaire.extension',
     'page-invalid-rlp-1-both': 'rlp-1',
     'page-invalid-rlp-1-none': 'rlp-1',
     'page-invalid-rlp-2': 'rlp-2',
@@ -54,6 +56,11 @@ EXPECTED = {
     'detail-invalid-rdp-5': 'rdp-5',
     'detail-invalid-subject': 'Composition.subject',
     'detail-invalid-nested-rdp-2': 'rdp-2',
+    'menu-valid': None,
+    'menu-invalid-am-1': 'am-1',
+    'menu-invalid-am-2': 'am-2',
+    'menu-invalid-am-3': 'am-3',
+    'menu-invalid-am-4': 'am-4',
 }
 
 def errors(outcome):

@@ -41,10 +41,10 @@ RuleSet: FiltersMeta(id, name, title)
 * status = #active
 * insert BedaLicenseInstance
 
-RuleSet: LaunchContext(name, type, description)
-* extension[launchContext][+].extension[name].valueCoding = {name}
-* extension[launchContext][=].extension[type].valueCode = #{type}
-* extension[launchContext][=].extension[description].valueString = "{description}"
+RuleSet: ListContext(name, type, description)
+* extension[context][+].extension[name].valueCoding = {name}
+* extension[context][=].extension[type].valueCode = #{type}
+* extension[context][=].extension[description].valueString = "{description}"
 
 RuleSet: ViewMeta(id, name, title, resource)
 * url = "https://emr-core.beda.software/ViewDefinition/{id}"

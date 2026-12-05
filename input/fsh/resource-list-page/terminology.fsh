@@ -69,16 +69,24 @@ Description: "Widgets for ViewDefinition columns whose value can not be rendered
 CodeSystem: ActionIconCS
 Id: action-icon
 Title: "Action Icons"
-Description: "Icons for action buttons of resource list pages."
+Description: "Icons for action buttons of resource list pages and App Menu entries."
 * insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false
 * #plus "Plus" "Create something new."
+* #patients "Patients" "Menu: patients."
+* #encounters "Encounters" "Menu: encounters."
+* #practitioners "Practitioners" "Menu: practitioners."
+* #services "Services" "Menu: healthcare services."
+* #invoices "Invoices" "Menu: invoices."
+* #medications "Medications" "Menu: medications."
+* #prescriptions "Prescriptions" "Menu: prescriptions."
+* #scheduling "Scheduling" "Menu: scheduling."
 
 ValueSet: ActionIconVS
 Id: action-icon
 Title: "Action Icons Value Set"
-Description: "Icons for action buttons of resource list pages."
+Description: "Icons for action buttons of resource list pages and App Menu entries."
 * insert BedaLicense
 * ^experimental = false
 * include codes from system ActionIconCS
@@ -113,6 +121,7 @@ the Component value set is extensible for that reason.
 * ^caseSensitive = true
 * ^experimental = false
 * #export-csv "Export CSV" "Batch action: downloads the selected rows as CSV, one column per visible column of the page view, titles from the column descriptions."
+* #placeholder "Placeholder" "A screen or widget that is not implemented yet: the renderer shows a placeholder with the title."
 
 ValueSet: ComponentVS
 Id: component
@@ -145,7 +154,7 @@ Description: "Roles of Beda EMR users."
 CodeSystem: PageContextCS
 Id: page-context
 Title: "Page Context"
-Description: "Launch context names for resources that a host page passes to an embedded resource list, in addition to the SDC launch context names."
+Description: "List Context names for resources that a host page passes to an embedded resource list, in addition to the SDC launch context names."
 * insert BedaLicense
 * ^caseSensitive = true
 * ^experimental = false

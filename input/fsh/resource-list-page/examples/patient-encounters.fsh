@@ -4,14 +4,6 @@
 
 // src/components/PatientEncounter (encounters tab of the patient chart) and the encounter tab of src/containers/PatientDetails/new.tsx
 
-Instance: patient-encounters-context
-InstanceOf: ResourceListFilters
-Title: "Patient encounters context"
-Description: "The patient encounters list has no filters; it needs the patient of the chart."
-Usage: #example
-* insert FiltersMeta(patient-encounters-context, PatientEncountersContext, Patient encounters context)
-* insert LaunchContext($sdc-launchContext#patient, Patient, The patient whose encounters are listed)
-
 Instance: patient-encounters-view
 InstanceOf: ResourceListView
 Title: "Patient encounters columns"
@@ -32,7 +24,7 @@ Description: "PatientEncounter (src/components/PatientEncounter): encounters tab
 Usage: #example
 * insert PageMeta(patient-encounters, PatientEncounters, Encounters)
 * type = ResourceListPageTypeCS#content
-* insert FiltersArtifact(patient-encounters-context)
+* insert ListContext($sdc-launchContext#patient, Patient, The patient whose encounters are listed)
 * insert ViewArtifact(patient-encounters)
 * action[0]
   * title = "Encounters"
@@ -76,10 +68,9 @@ Usage: #example
 Instance: patient-encounters-new-filters
 InstanceOf: ResourceListFilters
 Title: "Patient encounters filters (new patient details)"
-Description: "Filters of the encounter tab of the new patient details page, and the patient of the page."
+Description: "Filters of the encounter tab of the new patient details page."
 Usage: #example
 * insert FiltersMeta(patient-encounters-new-filters, PatientEncountersNewFilters, Patient encounters filters)
-* insert LaunchContext($sdc-launchContext#patient, Patient, The patient whose encounters are listed)
 * item[0]
   * linkId = "name"
   * text = "Name"
@@ -121,6 +112,7 @@ Usage: #example
 * insert PageMeta(patient-encounters-new, PatientEncountersNew, Encounters)
 * type = ResourceListPageTypeCS#content
 * insert FiltersArtifact(patient-encounters-new-filters)
+* insert ListContext($sdc-launchContext#patient, Patient, The patient whose encounters are listed)
 * insert ViewArtifact(patient-encounters-new)
 * insert ReportArtifact(patient-encounters-new-report)
 * action[0]

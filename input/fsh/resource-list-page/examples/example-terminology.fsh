@@ -55,6 +55,7 @@ A real project keeps such a code system in its own seeds.
 * #encounter-summary "Encounter summary" "Detail page widget: type, period, practitioner and reason of the encounter."
 * #encounter-documents "Encounter documents" "Detail page widget: documents of the encounter, from the documents section variable."
 * #encounter-results "Encounter results" "Detail page tab: results of the encounter as a chart."
+* #organization-scheduling "Organization scheduling" "App Menu screen: the scheduling calendar of the organization."
 
 CodeSystem: ExampleRoleCS
 Id: example-role

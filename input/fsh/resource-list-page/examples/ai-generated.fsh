@@ -35,14 +35,6 @@ Usage: #example
     * limit = 10
 * insert SortByLastUpdated
 
-Instance: ai-chart-blood-pressure-context
-InstanceOf: ResourceListFilters
-Title: "AI Chart widget context"
-Description: "AI Chart widgets are scoped to the patient of the chart."
-Usage: #example
-* insert FiltersMeta(ai-chart-blood-pressure-context, AIChartBloodPressureContext, AI Chart widget context)
-* insert LaunchContext($sdc-launchContext#patient, Patient, The patient of the AI chart)
-
 Instance: ai-chart-blood-pressure-view
 InstanceOf: ResourceListView
 Title: "AI Chart blood pressure columns (generated example)"
@@ -60,7 +52,7 @@ Description: "AIChartResourceList (src/containers/AIChart/AIChartResourceList.ts
 Usage: #example
 * insert PageMeta(ai-chart-blood-pressure, AIChartBloodPressure, Blood pressure)
 * type = ResourceListPageTypeCS#content
-* insert FiltersArtifact(ai-chart-blood-pressure-context)
+* insert ListContext($sdc-launchContext#patient, Patient, The patient of the AI chart)
 * insert ViewArtifact(ai-chart-blood-pressure)
 * action[0]
   * title = "Blood pressure"

@@ -13,6 +13,7 @@ It replaces the TypeScript props of the ResourceListPage and ResourceListPageCon
 * `type` says how the list is shown: a page, content of another page, a dashboard card, or only the buttons of a detail page header.
 * `relatedArtifact` links the page to its filter Questionnaire (`filters`), its columns ViewDefinition (`view`)
   and an optional summary ViewDefinition over the search Bundle (`report`).
+* List Context declares the resources the host page passes in, such as the patient of a chart tab.
 * The only root `action` is the list itself: its `input` is the search (resource type, x-fhir-query, default sort, page size)
   and, when the rows are a tree, how rows and their children are taken from the search Bundle.
 * Child actions are the buttons. Each opens a Questionnaire, navigates to a route, or runs a named component.
@@ -26,6 +27,8 @@ It replaces the TypeScript props of the ResourceListPage and ResourceListPageCon
 * type 1..1
 * type from ResourceListPageTypeVS (required)
 * useContext ^short = "Roles the page is for (code = usage-context-type#user, value = a User Role or a project role)"
+* extension contains ListContext named context 0..*
+* extension[context] ^short = "Resources the host page passes in, such as the patient of a chart tab"
 * obeys rlp-2
 
 * relatedArtifact ^slicing.discriminator.type = #value
@@ -33,7 +36,7 @@ It replaces the TypeScript props of the ResourceListPage and ResourceListPageCon
 * relatedArtifact ^slicing.rules = #open
 * relatedArtifact ^slicing.description = "Artifacts of the page, by label"
 * relatedArtifact contains filters 0..1 and view 0..1 and report 0..1
-* relatedArtifact[filters] ^short = "Filter Questionnaire (Resource List Filters); also declares the page launch context"
+* relatedArtifact[filters] ^short = "Filter Questionnaire (Resource List Filters); only for pages with filters"
 * relatedArtifact[filters].label 1..1
 * relatedArtifact[filters].label = "filters"
 * relatedArtifact[filters].type = #depends-on
@@ -111,24 +114,21 @@ Parent: Questionnaire
 Id: resource-list-filters
 Title: "Resource List Filters"
 Description: """
-The filters of a resource list page and the context the page needs. Only what filters use is allowed.
+The filters of a resource list page. Only what filters use is allowed; a page without filters has no filter Questionnaire.
 
 * Items are the filters. Placeholders are `entryFormat`, defaults are `initial` or `initialExpression`,
   role-specific filters use `enableWhenExpression`. A reference filter names its resource type with
   `referenceResource` and its displayed text with `choiceColumn`.
 * The answers become a Parameters resource, `%filters`, used by the page query: every answered item gives
   one `parameter` with `name` = linkId and `value[x]` = the answer (groups are flattened, repeated answers give repeated parameters).
-* `launchContext` declares the resources the host page passes in (for example the patient of a chart tab);
-  they are available as variables in the query, the columns and the actions.
+* The resources the host page passes in are declared by the page itself (List Context extension), not here;
+  they are available as variables in the filter expressions too.
 """
 * insert BedaLicense
 * url 1..1
 * name 1..1
 * modifierExtension 0..0
-* extension ^slicing.discriminator.type = #value
-* extension ^slicing.discriminator.path = "url"
-* extension ^slicing.rules = #closed
-* extension contains http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext named launchContext 0..*
+* extension 0..0
 * derivedFrom 0..0
 * subjectType 0..0
 * approvalDate 0..0

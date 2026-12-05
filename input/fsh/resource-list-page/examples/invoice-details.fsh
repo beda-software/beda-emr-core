@@ -4,14 +4,6 @@
 
 // src/containers/InvoiceDetails: the rows are the line items of one Invoice, not resources
 
-Instance: invoice-details-context
-InstanceOf: ResourceListFilters
-Title: "Invoice details context"
-Description: "The invoice details page has no filters; it needs the Invoice from the route."
-Usage: #example
-* insert FiltersMeta(invoice-details-context, InvoiceDetailsContext, Invoice details context)
-* insert LaunchContext(PageContextCS#invoice, Invoice, The invoice whose line items are listed)
-
 Instance: invoice-details-view
 InstanceOf: ResourceListView
 Title: "Invoice line item columns"

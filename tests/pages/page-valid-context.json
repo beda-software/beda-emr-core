@@ -1,0 +1,98 @@
+{
+  "resourceType": "PlanDefinition",
+  "id": "page-valid-context",
+  "meta": {
+    "profile": [
+      "https://emr-core.beda.software/StructureDefinition/resource-list-page"
+    ]
+  },
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "code": "patient",
+            "system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Patient"
+        },
+        {
+          "url": "description",
+          "valueString": "The patient whose conditions are listed"
+        }
+      ],
+      "url": "https://emr-core.beda.software/StructureDefinition/list-context"
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "label": "view",
+      "resource": "https://emr-core.beda.software/ViewDefinition/patient-conditions"
+    }
+  ],
+  "action": [
+    {
+      "input": [
+        {
+          "extension": [
+            {
+              "valueExpression": {
+                "language": "application/x-fhir-query",
+                "expression": "Condition?patient={{%patient.id}}&clinical-status=active"
+              },
+              "url": "http://hl7.org/fhir/StructureDefinition/cqf-expression"
+            }
+          ],
+          "sort": [
+            {
+              "path": "onset-date",
+              "direction": "descending"
+            }
+          ],
+          "type": "Condition",
+          "limit": 5
+        }
+      ],
+      "action": [
+        {
+          "extension": [
+            {
+              "url": "https://emr-core.beda.software/StructureDefinition/action-icon",
+              "valueCode": "plus"
+            }
+          ],
+          "title": "Add",
+          "definitionCanonical": "https://aidbox.emr.beda.software/fhir/Questionnaire/condition-create"
+        },
+        {
+          "input": [
+            {
+              "type": "Condition"
+            }
+          ],
+          "title": "Edit",
+          "definitionCanonical": "https://aidbox.emr.beda.software/fhir/Questionnaire/condition-edit"
+        }
+      ],
+      "title": "Active conditions"
+    }
+  ],
+  "url": "https://emr-core.beda.software/PlanDefinition/patient-conditions",
+  "name": "PatientConditions",
+  "title": "Active conditions",
+  "status": "active",
+  "copyright": "Copyright (c) 2025 Ilya Beda, Beda Software. Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/",
+  "type": {
+    "coding": [
+      {
+        "code": "card",
+        "system": "https://emr-core.beda.software/CodeSystem/resource-list-page-type"
+      }
+    ]
+  }
+}

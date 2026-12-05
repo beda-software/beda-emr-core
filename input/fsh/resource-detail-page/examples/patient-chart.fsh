@@ -39,14 +39,6 @@ Usage: #example
 
 // ── Overview card: a Resource List Page of type card ─────────────────────────
 
-Instance: patient-conditions-context
-InstanceOf: ResourceListFilters
-Title: "Patient conditions context"
-Description: "The conditions card has no filters; it needs the patient of the chart."
-Usage: #example
-* insert FiltersMeta(patient-conditions-context, PatientConditionsContext, Patient conditions context)
-* insert LaunchContext($sdc-launchContext#patient, Patient, The patient whose conditions are listed)
-
 Instance: patient-conditions-view
 InstanceOf: ResourceListView
 Title: "Patient conditions columns"
@@ -64,7 +56,7 @@ Description: "Active conditions card of the patient chart overview, with Add in 
 Usage: #example
 * insert PageMeta(patient-conditions, PatientConditions, Active conditions)
 * type = ResourceListPageTypeCS#card
-* insert FiltersArtifact(patient-conditions-context)
+* insert ListContext($sdc-launchContext#patient, Patient, The patient whose conditions are listed)
 * insert ViewArtifact(patient-conditions)
 * action[0]
   * title = "Active conditions"

@@ -4,7 +4,7 @@
 
 // Encounter page: shows what the patient chart does not.
 // * a FHIRPath page variable built on an x-fhir-query variable (the encounter's patient), passed by name to the
-//   patient conditions card, whose filter Questionnaire declares a patient launch context;
+//   patient conditions card, which declares a patient List Context;
 // * a section variable (documents of the encounter) used by a component below it;
 // * a hook component that renders nothing (view audit);
 // * a banner with actions; top and bottom areas; a list in an area; a nested route that shows a list.
@@ -27,14 +27,6 @@ Usage: #example
 
 // ── Observations list, used in an area and in a route ────────────────────────
 
-Instance: encounter-observations-context
-InstanceOf: ResourceListFilters
-Title: "Encounter observations context"
-Description: "The observations list has no filters; it needs the encounter of the page."
-Usage: #example
-* insert FiltersMeta(encounter-observations-context, EncounterObservationsContext, Encounter observations context)
-* insert LaunchContext($sdc-launchContext#encounter, Encounter, The encounter whose observations are listed)
-
 Instance: encounter-observations-view
 InstanceOf: ResourceListView
 Title: "Encounter observations columns"
@@ -53,7 +45,7 @@ Description: "Observations recorded in an encounter, embedded in the encounter p
 Usage: #example
 * insert PageMeta(encounter-observations, EncounterObservations, Observations)
 * type = ResourceListPageTypeCS#content
-* insert FiltersArtifact(encounter-observations-context)
+* insert ListContext($sdc-launchContext#encounter, Encounter, The encounter whose observations are listed)
 * insert ViewArtifact(encounter-observations)
 * action[0]
   * title = "Observations"
@@ -86,7 +78,7 @@ Usage: #example
 * extension[subject].extension[name].valueCoding = $sdc-launchContext#encounter
 * extension[subject].extension[type].valueCode = #Encounter
 // An x-fhir-query variable gives a Bundle; a FHIRPath variable takes the patient out of it.
-// The name patient matches the launch context of the patient conditions card, which gets it.
+// The name patient matches the List Context of the patient conditions card, which gets it.
 * extension[variable][0].valueExpression
   * name = "patientSearch"
   * language = #application/x-fhir-query

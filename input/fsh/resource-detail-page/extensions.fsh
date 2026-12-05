@@ -26,8 +26,8 @@ Description: """
 A named value computed for the page or a section, like the SDC variable extension of a Questionnaire.
 `text/fhirpath` gives a value; `application/x-fhir-query` runs a search and gives its Bundle.
 Variables are evaluated in order and can use the page subject and earlier variables. A variable of a section is
-visible in that section and its subsections. Embedded lists get every variable whose name matches a launch context
-of their filter Questionnaire.
+visible in that section and its subsections. Embedded lists get every variable whose name matches one of their
+List Contexts.
 """
 Context: Composition, Composition.section
 * insert BedaLicense

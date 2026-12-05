@@ -49,7 +49,7 @@ The answers become a Parameters resource available as `%filters`: every answered
 
 Filters are shown in the search bar. A column tag `filter` with a filter `linkId` also shows that filter in the column header.
 
-The `launchContext` of the filter Questionnaire declares the resources the host passes in, such as the chart patient (`%patient`). A page without filters that needs context has a filter Questionnaire without items.
+The page declares the resources the host passes in with [List Context](StructureDefinition-list-context.html), such as the chart patient (`%patient`): a name, a resource type and a description, like the SDC `launchContext` of a Questionnaire. A page without filters has no filter Questionnaire; the filter Questionnaire holds only filters.
 
 ### Columns
 
@@ -116,22 +116,22 @@ Every list of Beda EMR is an example. Magic search and AI Chart pages are genera
 | `containers/PatientList` | [Patient list (practitioner)](PlanDefinition-patient-list-practitioner.html) | [Patient list filters](Questionnaire-patient-list-filters.html) | [Patient list columns (Consent)](Binary-patient-list-consent-view.html) |  |
 | `containers/EncounterList` | [Encounter list](PlanDefinition-encounter-list.html) | [Encounter list filters](Questionnaire-encounter-list-filters.html) | [Encounter list columns](Binary-encounter-list-view.html) |  |
 | `containers/InvoiceList` | Invoice list (excluded) | [Invoice list filters](Questionnaire-invoice-list-filters.html) | [Invoice list columns](Binary-invoice-list-view.html) |  |
-| `containers/InvoiceDetails` | Invoice details (excluded) | [Invoice details context](Questionnaire-invoice-details-context.html) | [Invoice line item columns](Binary-invoice-details-view.html) | [Invoice details report](Binary-invoice-details-report.html) |
+| `containers/InvoiceDetails` | Invoice details (excluded) | — | [Invoice line item columns](Binary-invoice-details-view.html) | [Invoice details report](Binary-invoice-details-report.html) |
 | `containers/PractitionerList` | [Practitioner list](PlanDefinition-practitioner-list.html) | [Practitioner list filters](Questionnaire-practitioner-list-filters.html) | [Practitioner list columns](Binary-practitioner-list-view.html) |  |
 | `containers/HealthcareServiceList` | [Healthcare service list](PlanDefinition-healthcare-service-list.html) | [Healthcare service list filters](Questionnaire-healthcare-service-list-filters.html) | [Healthcare service list columns](Binary-healthcare-service-list-view.html) |  |
 | `containers/QuestionnaireList` | [Questionnaire list](PlanDefinition-questionnaire-list.html) | [Questionnaire list filters](Questionnaire-questionnaire-list-filters.html) | [Questionnaire list columns](Binary-questionnaire-list-view.html) |  |
 | `containers/FormList` | [Forms library](PlanDefinition-form-list.html) | [Forms library filters](Questionnaire-form-list-filters.html) | [Questionnaire list columns](Binary-questionnaire-list-view.html) |  |
 | `containers/Prescriptions` | [Prescriptions](PlanDefinition-prescriptions.html) | [Prescriptions filters](Questionnaire-prescriptions-filters.html) | [Prescriptions columns](Binary-prescriptions-view.html) |  |
 | `containers/MedicationManagement` | Medication list (excluded) | [Medication list filters](Questionnaire-medication-management-filters.html) | [Medication list columns](Binary-medication-management-view.html) |  |
-| `containers/MedicationManagementDetail` | [Medication batches](PlanDefinition-medication-batches.html) | [Medication batches context](Questionnaire-medication-batches-context.html) | [Medication batch columns](Binary-medication-batches-view.html) | [Medication batches report](Binary-medication-batches-report.html) |
-| `components/PatientEncounter` | [Patient encounters](PlanDefinition-patient-encounters.html) | [Patient encounters context](Questionnaire-patient-encounters-context.html) | [Patient encounters columns](Binary-patient-encounters-view.html) |  |
+| `containers/MedicationManagementDetail` | [Medication batches](PlanDefinition-medication-batches.html) | — | [Medication batch columns](Binary-medication-batches-view.html) | [Medication batches report](Binary-medication-batches-report.html) |
+| `components/PatientEncounter` | [Patient encounters](PlanDefinition-patient-encounters.html) | — | [Patient encounters columns](Binary-patient-encounters-view.html) |  |
 | `containers/PatientDetails/new.tsx` | [Patient encounters (new patient details)](PlanDefinition-patient-encounters-new.html) | [Patient encounters filters (new patient details)](Questionnaire-patient-encounters-new-filters.html) | [Patient encounters columns (new patient details)](Binary-patient-encounters-new-view.html) | [Patient encounters report (new patient details)](Binary-patient-encounters-new-report.html) |
 | `containers/MagicSearchPage` | [Magic search result (generated example)](PlanDefinition-magic-search-example.html) |  | [Magic search columns (generated example)](Binary-magic-search-example-view.html) |  |
-| `containers/AIChart/AIChartResourceList.tsx` | [AI Chart blood pressure widget (generated example)](PlanDefinition-ai-chart-blood-pressure.html) | [AI Chart widget context](Questionnaire-ai-chart-blood-pressure-context.html) | [AI Chart blood pressure columns (generated example)](Binary-ai-chart-blood-pressure-view.html) |  |
+| `containers/AIChart/AIChartResourceList.tsx` | [AI Chart blood pressure widget (generated example)](PlanDefinition-ai-chart-blood-pressure.html) | — | [AI Chart blood pressure columns (generated example)](Binary-ai-chart-blood-pressure-view.html) |  |
 | Tree example | [Location list](PlanDefinition-location-list.html) | [Location list filters](Questionnaire-location-list-filters.html) | [Location list columns](Binary-location-list-view.html) |  |
-| [Patient chart](Composition-patient-chart.html) card | [Patient conditions](PlanDefinition-patient-conditions.html) | [Patient conditions context](Questionnaire-patient-conditions-context.html) | [Patient conditions columns](Binary-patient-conditions-view.html) |  |
+| [Patient chart](Composition-patient-chart.html) card | [Patient conditions](PlanDefinition-patient-conditions.html) | — | [Patient conditions columns](Binary-patient-conditions-view.html) |  |
 | [Patient chart](Composition-patient-chart.html) header | [Patient chart actions](PlanDefinition-patient-chart-actions.html) |  |  |  |
-| [Encounter page](Composition-encounter-page.html) list | [Encounter observations](PlanDefinition-encounter-observations.html) | [Encounter observations context](Questionnaire-encounter-observations-context.html) | [Encounter observations columns](Binary-encounter-observations-view.html) |  |
+| [Encounter page](Composition-encounter-page.html) list | [Encounter observations](PlanDefinition-encounter-observations.html) | — | [Encounter observations columns](Binary-encounter-observations-view.html) |  |
 | [Encounter page](Composition-encounter-page.html) banner | [Encounter actions](PlanDefinition-encounter-actions.html) |  |  |  |
 
 The Invoice list, Invoice details and Medication list pages are kept out of the build in `input/fsh-excluded`: the IG Publisher used by this guide fails to convert a PlanDefinition that lists Invoice or MedicationKnowledge. Their filter Questionnaires and views are included.

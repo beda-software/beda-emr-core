@@ -89,6 +89,7 @@ menu:
   Home: index.html
   Resource List Page: resource-list-page.html
   Resource Detail Page: resource-detail-page.html
+  App Menu: app-menu.html
   Artifacts: artifacts.html
 
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮

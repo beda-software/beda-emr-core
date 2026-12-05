@@ -53,7 +53,7 @@ Description: "InvoiceDetails (src/containers/InvoiceDetails): line items of an i
 Usage: #example
 * insert PageMeta(invoice-details, InvoiceDetails, Medical Services Invoice)
 * type = ResourceListPageTypeCS#page
-* insert FiltersArtifact(invoice-details-context)
+* insert ListContext(PageContextCS#invoice, Invoice, The invoice whose line items are listed)
 * insert ViewArtifact(invoice-details)
 * insert ReportArtifact(invoice-details-report)
 * action[0]
