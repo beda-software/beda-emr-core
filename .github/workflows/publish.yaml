@@ -1,6 +1,8 @@
 name: Publish
 
-on: push
+on:
+  push:
+    branches: ['**']
 
 jobs:
   build:
@@ -20,18 +22,3 @@ jobs:
       with:
          name: ig
          path: ./output
-  release:
-    runs-on: ubuntu-latest
-    if: contains(github.ref, 'tags/v')
-    needs: build
-    steps:
-    - name: Download artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: ig
-        path: ./output
-    - name: Upload archive
-      uses: softprops/action-gh-release@v2
-      with:
-          files: output/package.tgz
-

@@ -68,6 +68,22 @@ This starts a HAPI FHIR R4 server, loads the IG package at startup via `tests/ha
 
 ---
 
+## Releases
+
+Every push builds the IG; the `ig` artifact of the Publish workflow holds the whole `output` folder.
+
+To publish a package, create a GitHub release. The Release workflow builds the IG from the release tag and attaches
+`package.tgz` to the release, so it can be downloaded without a GitHub token:
+
+```
+https://github.com/beda-software/beda-emr-core/releases/download/<tag>/package.tgz
+```
+
+- **Pre-release** (for testing from a branch): pick the branch as the target, use a tag with a suffix such as
+  `v4.0.0-preview.1`, and tick "Set as a pre-release". The package version is taken from the tag (`4.0.0-preview.1`),
+  so `version` in `sushi-config.yaml` does not need to change.
+- **Release**: the tag, for example `v4.0.0`, must match `version` in `sushi-config.yaml`, otherwise the workflow fails.
+
 ## Zen project dropped support
 
 It's strongly recommended to migrate to the new IG that located in this repository, 
