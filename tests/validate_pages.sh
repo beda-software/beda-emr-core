@@ -5,7 +5,7 @@
 # name stands for (an invariant id or a short pattern), and no other error. detail-invalid-nested-* fixtures check
 # that the section invariants also apply to subsections (Composition.section.section is a content reference).
 #
-# Needs: validator_cli.jar (tests/download_validator.sh) and SUSHI output (sushi build . or _genonce.sh).
+# Needs: validator_cli.jar (tests/download_validator.sh) and SUSHI output (sushi build . or scripts/build-ig.sh).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -21,6 +21,8 @@ if [ ! -d "$ROOT/fsh-generated/resources" ]; then
   echo "fsh-generated/resources not found: run sushi build . first" >&2
   exit 2
 fi
+# Validate the differentials as the package ships them (scripts/build-ig.sh)
+node "$ROOT/scripts/drop-unrolled-content-reference-types.js" "$ROOT/fsh-generated/resources" > /dev/null
 
 echo "Running validator (packages load once)..."
 java -jar "$VALIDATOR" "$FIXTURES"/*.json \

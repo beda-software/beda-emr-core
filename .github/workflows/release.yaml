@@ -39,7 +39,7 @@ jobs:
     - name: Install sushi
       run: npm install -g fsh-sushi
     - name: Run IG Publisher
-      run: ./_genonce.sh
+      run: ./scripts/build-ig.sh
     - name: Check package version
       shell: bash
       env:
