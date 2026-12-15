@@ -1,0 +1,44 @@
+{
+  "resourceType": "ViewDefinition",
+  "meta": {
+    "profile": [
+      "https://emr-core.beda.software/StructureDefinition/resource-list-view"
+    ]
+  },
+  "url": "https://emr-core.beda.software/ViewDefinition/test-view",
+  "name": "test_view",
+  "status": "active",
+  "resource": "Patient",
+  "select": [
+    {
+      "column": [
+        {
+          "name": "name",
+          "path": "name.first()",
+          "description": "Name",
+          "tag": [
+            {
+              "name": "width",
+              "value": "200px"
+            },
+            {
+              "name": "title:de",
+              "value": "Name"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "path": "iif(active = false, 'inactive', 'active')",
+          "description": "Status",
+          "tag": [
+            {
+              "name": "itemControl",
+              "value": "status-tag"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

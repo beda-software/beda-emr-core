@@ -1,0 +1,42 @@
+{
+  "resourceType": "PlanDefinition",
+  "id": "test-page-actions",
+  "meta": {
+    "profile": [
+      "https://emr-core.beda.software/StructureDefinition/resource-list-page"
+    ]
+  },
+  "url": "https://emr-core.beda.software/PlanDefinition/test-page",
+  "name": "TestPage",
+  "title": "Test page",
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "https://emr-core.beda.software/CodeSystem/resource-list-page-type",
+        "code": "actions"
+      }
+    ]
+  },
+  "action": [
+    {
+      "title": "Patients",
+      "input": [
+        {
+          "type": "Patient"
+        }
+      ],
+      "action": [
+        {
+          "title": "Edit",
+          "input": [
+            {
+              "type": "Patient"
+            }
+          ],
+          "definitionCanonical": "https://emr-core.beda.software/Questionnaire/patient-list-filters"
+        }
+      ]
+    }
+  ]
+}

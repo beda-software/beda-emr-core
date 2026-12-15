@@ -8,6 +8,7 @@
 # link to the SDC 2025Jan ballot. Those pages exist (HTTP 200); the publisher just does not know that version.
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#constraint' for "SDC implementation guide" cannot be resolved
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#maxOccurs' for "SDC implementation guide" cannot be resolved
+The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#cqf-expression' for "SDC implementation guide" cannot be resolved
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#mimeType' for "SDC implementation guide" cannot be resolved
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#minOccurs' for "SDC implementation guide" cannot be resolved
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/behavior.html#referenceResource' for "SDC implementation guide" cannot be resolved
@@ -18,3 +19,10 @@ The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#entryFormat' for "SD
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#hidden' for "SDC implementation guide" cannot be resolved
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#itemControl' for "SDC implementation guide" cannot be resolved
 The link 'http://hl7.org/fhir/uv/sdc/2025Jan/rendering.html#sliderStepValue' for "SDC implementation guide" cannot be resolved
+
+# The columns of a resource list page are SQL on FHIR ViewDefinitions. SQL on FHIR is only published for FHIR R5,
+# and its ViewDefinition is a logical model, so an R4 IG can use it only as a cross-version dependency.
+This IG is version 4.0.1, while the IG 'org.sql-on-fhir.ig' is from version 5.0.0
+# The R5 ViewDefinition logical model allows an integer64 constant, a type that R4 does not have; it only breaks rendered links.
+The reference integer64 could not be resolved
+%The link 'integer64.html' for "integer64" cannot be resolved%

@@ -1,0 +1,64 @@
+{
+  "resourceType": "PlanDefinition",
+  "id": "test-page-rlp-3",
+  "meta": {
+    "profile": [
+      "https://emr-core.beda.software/StructureDefinition/resource-list-page"
+    ]
+  },
+  "url": "https://emr-core.beda.software/PlanDefinition/test-page",
+  "name": "TestPage",
+  "title": "Test page",
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "https://emr-core.beda.software/CodeSystem/resource-list-page-type",
+        "code": "page"
+      }
+    ]
+  },
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "label": "view",
+      "resource": "https://emr-core.beda.software/ViewDefinition/patient-list"
+    }
+  ],
+  "action": [
+    {
+      "title": "Patients",
+      "input": [
+        {
+          "type": "Patient",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/cqf-expression",
+              "valueExpression": {
+                "language": "application/x-fhir-query",
+                "expression": "Patient?_count=10"
+              }
+            }
+          ]
+        }
+      ],
+      "action": [
+        {
+          "title": "Edit",
+          "input": [
+            {
+              "type": "Patient"
+            }
+          ],
+          "definitionUri": "/patients",
+          "extension": [
+            {
+              "url": "https://emr-core.beda.software/StructureDefinition/action-modal-width",
+              "valueString": "760px"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

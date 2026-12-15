@@ -1,0 +1,114 @@
+{
+  "resourceType": "List",
+  "id": "menu-invalid-am-4",
+  "meta": {
+    "profile": [
+      "https://emr-core.beda.software/StructureDefinition/app-menu"
+    ]
+  },
+  "extension": [
+    {
+      "valueUsageContext": {
+        "code": {
+          "code": "user",
+          "system": "http://terminology.hl7.org/CodeSystem/usage-context-type"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "code": "receptionist",
+              "system": "https://emr-core.beda.software/CodeSystem/user-role"
+            }
+          ]
+        }
+      },
+      "url": "https://emr-core.beda.software/StructureDefinition/menu-use-context"
+    }
+  ],
+  "entry": [
+    {
+      "extension": [
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/screen-route",
+          "valueString": "/patients"
+        },
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/action-icon",
+          "valueCode": "patients"
+        }
+      ],
+      "item": {
+        "reference": "Questionnaire/patient-list",
+        "display": "Patients"
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/screen-route",
+          "valueString": "/patients/:id"
+        }
+      ],
+      "item": {
+        "identifier": {
+          "system": "https://emr-core.beda.software/resource-detail-page",
+          "value": "patient-chart"
+        }
+      },
+      "flag": {
+        "coding": [
+          {
+            "code": "hidden",
+            "system": "https://emr-core.beda.software/CodeSystem/app-menu-entry-flag"
+          }
+        ]
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/screen-route",
+          "valueString": "/scheduling"
+        },
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/action-icon",
+          "valueCode": "scheduling"
+        },
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/component",
+          "valueCode": "organization-scheduling"
+        }
+      ],
+      "item": {
+        "display": "Scheduling"
+      }
+    },
+    {
+      "extension": [
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/screen-route",
+          "valueString": "/prescriptions"
+        },
+        {
+          "url": "https://emr-core.beda.software/StructureDefinition/action-icon",
+          "valueCode": "prescriptions"
+        }
+      ],
+      "item": {
+        "reference": "PlanDefinition/prescriptions",
+        "display": "Prescriptions"
+      }
+    }
+  ],
+  "status": "current",
+  "mode": "working",
+  "code": {
+    "coding": [
+      {
+        "code": "menu",
+        "system": "https://emr-core.beda.software/CodeSystem/app-element"
+      }
+    ]
+  },
+  "title": "Receptionist menu"
+}

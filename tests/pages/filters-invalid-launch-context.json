@@ -1,0 +1,92 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "filters-invalid-launch-context",
+  "meta": {
+    "profile": [
+      "https://emr-core.beda.software/StructureDefinition/resource-list-filters"
+    ]
+  },
+  "item": [
+    {
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/entryFormat",
+          "valueString": "Find patient",
+          "_valueString": {
+            "extension": [
+              {
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "de"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Patient suchen"
+                  }
+                ],
+                "url": "http://hl7.org/fhir/StructureDefinition/translation"
+              }
+            ]
+          }
+        }
+      ],
+      "linkId": "name",
+      "text": "Name",
+      "_text": {
+        "extension": [
+          {
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "de"
+              },
+              {
+                "url": "content",
+                "valueString": "Name"
+              }
+            ],
+            "url": "http://hl7.org/fhir/StructureDefinition/translation"
+          }
+        ]
+      },
+      "type": "string"
+    },
+    {
+      "answerOption": [
+        {
+          "valueCoding": {
+            "code": "heavy-menstrual-bleeding-screening",
+            "display": "HMB assessment"
+          }
+        }
+      ],
+      "linkId": "assessment",
+      "text": "Passed assessment",
+      "type": "choice"
+    }
+  ],
+  "url": "https://emr-core.beda.software/Questionnaire/patient-list-filters",
+  "name": "PatientListFilters",
+  "title": "Patient list filters",
+  "status": "active",
+  "copyright": "Copyright (c) 2025 Ilya Beda, Beda Software. Licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext",
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext",
+            "code": "patient"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Patient"
+        }
+      ]
+    }
+  ]
+}

@@ -6,19 +6,30 @@
 ### Download ig-publisher
 
 ``` bash
-curl -O https://github.com/HL7/fhir-ig-publisher/releases/download/1.8.12/publisher.jar 
+./_updatePublisher.sh -f -y
 ```
 
 ### Build static
 
+Needs SUSHI (`npm install -g fsh-sushi`) and Java.
+
 ``` bash
-java -jar publisher.jar -ig ig/
+scripts/build-ig.sh
 ```
+
+The script runs SUSHI, fixes its output, then runs the IG Publisher with `-no-sushi`. Its arguments go to the
+Publisher (`scripts/build-ig.sh -tx n/a` builds offline). CI uses the same script. Do not build with `_genonce.sh` or
+`_build.sh` on their own: `_updatePublisher.sh` replaces them, and they skip the fix.
+
+The fix, `scripts/drop-unrolled-content-reference-types.js`: to constrain the children of a contentReference element
+(`PlanDefinition.action.action`), SUSHI unrolls it and writes `type: BackboneElement` in the differential. The script
+removes that redundant type, which leaves the differential in the form HL7's own IGs use. With the type, Aidbox treats
+the element as a new backbone and reports its inherited children (`title`, `definitionCanonical`, …) as unknown.
 
 ### Open index.html
 
 ``` bash
-open ig/output/index.html
+open output/index.html
 ```
 
 ## Validation / Testing
@@ -36,7 +47,7 @@ bash tests/download_validator.sh
 Build the IG (requires SUSHI and IG Publisher):
 
 ```bash
-./_genonce.sh
+scripts/build-ig.sh
 ```
 
 Run all tests in a single JVM call:
@@ -46,6 +57,15 @@ bash tests/validate.sh
 ```
 
 The script passes all five fixtures to the validator together, splits the output by file, and reports PASS/FAIL for each expected error or clean result.
+
+Resource list and detail page fixtures (`tests/pages`) need only SUSHI output, not a full IG build:
+
+```bash
+sushi build .
+bash tests/validate_pages.sh
+```
+
+Each `*-valid*.json` fixture must validate without errors; each `*-invalid-*.json` fixture breaks one rule and must fail with exactly that error (for example `page-invalid-rlp-2.json` with the `rlp-2` invariant).
 
 ### Option 2: HAPI FHIR JPA Server (Docker)
 
@@ -58,6 +78,22 @@ bash tests/run_docker_tests.sh
 This starts a HAPI FHIR R4 server, loads the IG package at startup via `tests/hapi-application.yaml`, then runs `tests/validate_api.sh` which posts each fixture to the `Questionnaire/$validate` endpoint and checks the response. Containers are torn down automatically on exit.
 
 ---
+
+## Releases
+
+Every push builds the IG; the `ig` artifact of the Publish workflow holds the whole `output` folder.
+
+To publish a package, create a GitHub release. The Release workflow builds the IG from the release tag and attaches
+`package.tgz` to the release, so it can be downloaded without a GitHub token:
+
+```
+https://github.com/beda-software/beda-emr-core/releases/download/<tag>/package.tgz
+```
+
+- **Pre-release** (for testing from a branch): pick the branch as the target, use a tag with a suffix such as
+  `v4.0.0-preview.1`, and tick "Set as a pre-release". The package version is taken from the tag (`4.0.0-preview.1`),
+  so `version` in `sushi-config.yaml` does not need to change.
+- **Release**: the tag, for example `v4.0.0`, must match `version` in `sushi-config.yaml`, otherwise the workflow fails.
 
 ## Zen project dropped support
 

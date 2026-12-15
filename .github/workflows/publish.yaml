@@ -1,6 +1,8 @@
 name: Publish
 
-on: push
+on:
+  push:
+    branches: ['**']
 
 jobs:
   build:
@@ -14,24 +16,9 @@ jobs:
     - name: Install sushi
       run: npm install -g fsh-sushi
     - name: Run IG Publisher
-      run: ./_genonce.sh
+      run: ./scripts/build-ig.sh
     - name: Archive production artifacts
       uses: actions/upload-artifact@v4
       with:
          name: ig
          path: ./output
-  release:
-    runs-on: ubuntu-latest
-    if: contains(github.ref, 'tags/v')
-    needs: build
-    steps:
-    - name: Download artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: ig
-        path: ./output
-    - name: Upload archive
-      uses: softprops/action-gh-release@v2
-      with:
-          files: output/package.tgz
-
